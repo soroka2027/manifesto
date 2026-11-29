@@ -102,10 +102,13 @@ export class InfospaceComponent implements OnDestroy {
       iconText: 'УП',
       iconBg: '#7a1520',
       iconColor: '#fff',
-      cardTitleUk: 'Українська правда',
-      cardTitleEn: 'Ukrainska Pravda',
-      commentUk: 'YouTube-канал Української правди.',
-      commentEn: 'YouTube channel of Ukrainska Pravda.'
+      preview1: 'assets/sources/4-up-preview1.jpg',
+      cardTitleUk: 'YouTube-канал Української правди',
+      cardTitleEn: 'YouTube channel of Ukrainska Pravda',
+      commentUk:
+        'Дякуємо Вам, Михайле, та Вам, Ярославе!\nДякуємо Вам, Севгіль, і всій команді «УП»!\nЗа виконання СУСПІЛЬНОГО ЗАПИТУ щодо пошуку втікача — генерального прокурора кравченка!\n\nУкраїнці хочуть знати:\nНа які гроші кравченко з родиною влаштувався в Європі, у самому Відні? Адже це надзвичайно дорого!\nЧи не на ті, які він украв в українського народу під час війни?\nА може, на ті, що вкрали його кол-центри у європейців та американців?\n\nВід чинної влади українці вимагають відповідей!\nХто з посадовців відповість за його втечу з України?\nЯкі саме посадовці та з яких структур відповідають за його повернення?',
+      commentEn:
+        'Thank you, Mykhailo, and thank you, Yaroslav!\nThank you, Sevgil, and the whole UP team!\nFor answering the PUBLIC DEMAND to find the fugitive — Prosecutor General Kravchenko!\n\nUkrainians want to know:\nOn what money did Kravchenko and his family settle in Europe, in Vienna itself? It is extremely expensive!\nWas it not the money he stole from the Ukrainian people during the war?\nOr the money his call centres stole from Europeans and Americans?\n\nUkrainians demand answers from the current authorities!\nWhich officials will answer for his escape from Ukraine?\nWhich officials, from which structures, are responsible for his return?'
     },
     {
       id: 'fedorov',
