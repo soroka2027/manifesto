@@ -137,10 +137,13 @@ export class InfospaceComponent implements OnDestroy {
       iconText: 'є?',
       iconBg: '#ffffff',
       iconColor: '#111111',
-      cardTitleUk: 'Є Питання',
-      cardTitleEn: 'Ye Pytannia',
-      commentUk: 'YouTube-канал «Є Питання».',
-      commentEn: 'YouTube channel “Ye Pytannia”.'
+      preview1: 'assets/sources/6-ep-preview1.jpg',
+      cardTitleUk: 'YouTube-канал «Є ПИТАННЯ»',
+      cardTitleEn: 'YouTube channel “YE PYTANNIA”',
+      commentUk:
+        'Дякую, Олено!\nДякую, Олександре!\nАктуальність справ «Династія», «Форест Гамп» та «Феміда» набирає обертів.\n\nВиявляється, насправді наш державний світогляд у 2026 році звучить так (далі російською, бо це цитата з оприлюднених НАБУ та САП розмов ексзаступниці керівника Офісу Президента України Ірини Мудрої):\n«Коррупцию нужно систематизировать и контролировать. Не надо с ней бороться. Её надо возглавить».\n\nЦе явно суперечить офіційним заявам влади, які промовляють, щоб сподобатися і догодити українцям та партнерам, і повністю заперечує обіцянки 2019 року.',
+      commentEn:
+        'Thank you, Olena!\nThank you, Oleksandr!\nThe relevance of the cases “Dynasty”, “Forrest Gump” and “Themis” is only growing.\n\nIt turns out our state worldview in 2026 actually sounds like this (in Russian, because it is a quote from conversations published by NABU and SAPO of former deputy head of the Office of the President of Ukraine Iryna Mudra):\n“Corruption needs to be systematized and controlled. There is no need to fight it. It must be led.”\n\nThis clearly contradicts the official statements of the authorities, spoken to please Ukrainians and partners, and completely denies the promises of 2019.'
     },
     {
       id: 'mokrec',
