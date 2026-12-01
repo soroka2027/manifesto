@@ -293,3 +293,27 @@
     font-size: 11.5px;
   }
 }
+
+
+:host ::ng-deep .tip-inline-link,
+.preview-comment :global(a.tip-inline-link),
+.preview-comment a {
+  color: #3CBCE7;
+  font-weight: 600;
+  text-decoration: none;
+}
+.preview-comment a:hover {
+  text-decoration: underline;
+  color: #2aa8d4;
+}
+
+
+:host ::ng-deep .preview-comment a {
+  color: #3CBCE7;
+  font-weight: 600;
+  text-decoration: none;
+}
+:host ::ng-deep .preview-comment a:hover {
+  text-decoration: underline;
+  color: #2aa8d4;
+}
