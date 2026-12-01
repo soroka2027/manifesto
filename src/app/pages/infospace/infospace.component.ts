@@ -180,15 +180,18 @@ export class InfospaceComponent implements OnDestroy {
       id: 'censor',
       nameUk: 'Цензор.НЕТ',
       nameEn: 'Censor.NET',
-      link: 'https://youtube.com/@censor_net',
+      link: 'https://youtu.be/Ab8QKQrqN60',
       iconImg: 'assets/sources/9-censornet.jpg',
       iconText: 'ЦН',
       iconBg: '#c1121f',
       iconColor: '#ffffff',
-      cardTitleUk: 'Цензор.НЕТ',
-      cardTitleEn: 'Censor.NET',
-      commentUk: 'YouTube-канал Цензор.НЕТ.',
-      commentEn: 'Censor.NET YouTube channel.'
+      preview1: 'assets/sources/9-censor-preview1.jpg',
+      cardTitleUk: 'YouTube-канал Цензор.НЕТ',
+      cardTitleEn: 'YouTube channel Censor.NET',
+      commentUk:
+        'Дякую, Марино! Знову передивилася цей випуск.<br><br>Поки одні українці воюють, а інші виживають, Зеленський вибудував усі необхідні механізми, щоб правити Україною стільки, скільки сам захоче і як захоче.<br><br><strong>Український парламент.</strong> Арахамія і монокоаліція зі «слуг народу» проголосують за все так, як він забажає.<br><br><strong>Гроші.</strong> Необмежена влада в умовах війни дає йому нескінченний і неконтрольований потік: Зе-ельдорадо для Зе-обраних.<br><br><strong>СБУ.</strong> Голова служби призначається та звільняється одноосібно і свавільно. Величезні тилові відділи мають солідне грошове забезпечення й бронь від мобілізації, а частина цих силовиків використовується для стеження й тиску на слідчих НАБУ і САП, незалежних журналістів та антикорупційних активістів.<br><br><strong>Пропаганда.</strong> Бюджетні гроші, страх перед силовиками та свавільна гра з правилами зняття броні працюють на утримання українських медіа задля створення йому образу національного героя та лідера-спасителя української нації.<br><br><strong>Війна.</strong> Нескінченна, бо кремль воюватиме з ким захоче і скільки захоче, до того ж він не бажає вести мирні переговори з Зеленським та Арахамією.',
+      commentEn:
+        'Thank you, Maryna! I watched this episode again.<br><br>While some Ukrainians fight and others survive, Zelenskyy has built every mechanism he needs to rule Ukraine for as long as he wants and however he wants.<br><br><strong>The Ukrainian parliament.</strong> Arakhamia and the Servant of the People monoc coalition will vote for whatever he desires.<br><br><strong>Money.</strong> Unlimited wartime power gives him an endless, uncontrolled flow: a Ze-eldorado for the Ze-chosen.<br><br><strong>The SBU.</strong> The service head is appointed and dismissed unilaterally and arbitrarily. Huge rear departments have solid pay and mobilization exemptions, and some of these forces are used to surveil and pressure NABU and SAPO investigators, independent journalists and anti-corruption activists.<br><br><strong>Propaganda.</strong> Budget money, fear of the security services and arbitrary games with reservation rules keep Ukrainian media in line to craft his image as national hero and savior of the nation.<br><br><strong>War.</strong> Endless, because the Kremlin will fight whom it wants for as long as it wants — and it does not want peace talks with Zelenskyy and Arakhamia.'
     },
     {
       id: 'znua',

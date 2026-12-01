@@ -65,7 +65,7 @@
                 }
               </div>
             }
-            <p class="preview-comment">{{ currentLang === 'uk' ? active.commentUk : active.commentEn }}</p>
+            <p class="preview-comment" [innerHTML]="currentLang === 'uk' ? active.commentUk : active.commentEn"></p>
             <a class="go-btn" [href]="active.link" target="_blank" rel="noopener noreferrer">
               {{ goLabel }}
             </a>
