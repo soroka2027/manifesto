@@ -171,10 +171,12 @@ export class InfospaceComponent implements OnDestroy {
       iconText: 'цпк',
       iconBg: '#111111',
       iconColor: '#ffffff',
-      cardTitleUk: 'Центр протидії корупції',
-      cardTitleEn: 'Anti-Corruption Action Center',
-      commentUk: 'YouTube-канал Центру протидії корупції.',
-      commentEn: 'YouTube channel of the Anti-Corruption Action Center.'
+      cardTitleUk: 'YouTube-канал Центру протидії корупції',
+      cardTitleEn: 'YouTube channel of the Anti-Corruption Action Center',
+      commentUk:
+        'Своїм <a href="https://soroka2027.github.io/manifesto/#/manifest" target="_blank" rel="noopener noreferrer">маніфестом</a> я приєднуюсь до вас, Центре протидії корупції. Приєднуюсь, тому що, як колись написала Маргарет Мітчелл: "Мені соромно. Просто соромно. Мені соромно, що я не брала у всьому цьому участі раніше".<br><br>Сьогодні, під час війни, корупція вимірюється не тільки вкраденою якістю життя народу — вона вимірюється самим життям наших людей. І залишатися осторонь означає ставати співучасником.<br><br>P.S. Приєднатися до великої спільноти однодумців і підтримати Центр протидії корупції можна через офіційний український сервіс <a href="https://antac.org.ua/news/tspk-teper-mozhna-pidtrymaty-na-servisi-base-by-mono/" target="_blank" rel="noopener noreferrer">Base by mono</a>.',
+      commentEn:
+        'With my <a href="https://soroka2027.github.io/manifesto/#/manifest" target="_blank" rel="noopener noreferrer">manifesto</a> I join you, Anti-Corruption Action Center. I join because, as Margaret Mitchell once wrote: “I am ashamed. Simply ashamed. I am ashamed that I did not take part in all of this earlier.”<br><br>Today, during the war, corruption is measured not only in stolen quality of life — it is measured in the very lives of our people. And to stand aside is to become an accomplice.<br><br>P.S. You can join a large community of like-minded people and support the Anti-Corruption Action Center through the official Ukrainian service <a href="https://antac.org.ua/news/tspk-teper-mozhna-pidtrymaty-na-servisi-base-by-mono/" target="_blank" rel="noopener noreferrer">Base by mono</a>.'
     },
     {
       id: 'censor',
