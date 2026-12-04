@@ -1,0 +1,118 @@
+<div class="page">
+  <app-sidebar [lang]="currentLang" (langChange)="switchLang($event)"></app-sidebar>
+
+  <main class="content">
+    <h1 class="page-title">{{ title }}</h1>
+
+    <p class="section-intro">{{ intro }}</p>
+
+    <p class="date">04.12.2026</p>
+
+    <h2 class="article-title">{{ articleTitle }}</h2>
+    <p class="process-label">{{ processLabel }}</p>
+
+    <div class="chat-block">
+      <div class="message user">
+        <div class="bubble">{{ prompt1 }}</div>
+      </div>
+
+      <div class="message grok">
+        <div class="bubble">{{ answer1 }}</div>
+      </div>
+
+      <div class="message user">
+        <div class="bubble">{{ prompt2 }}</div>
+      </div>
+    </div>
+
+    <section class="final-result" aria-label="Final text">
+      <h3 class="final-label">{{ finalLabel }}</h3>
+
+      @if (currentLang === 'uk') {
+        <div class="final-body">
+          <p>
+            В українському медіапросторі знову пішли чутки: ніби командувача Сил безпілотних систем
+            Роберта Бровді («Мадяра») збираються зняти. Багато хто сприймає це як черговий шум. Але за
+            подібними вкидами вже стоїть схема. Її вже відпрацьовували — коли тиснули на Михайла Федорова.
+          </p>
+          <p>Зараз у центрі уваги троє людей з різними ролями:</p>
+          <p><strong>Давид Арахамія</strong> — політичний тиск у владних кабінетах і в парламенті.</p>
+          <p>
+            <strong>Микола Удянський</strong> — гроші й медіаресурси (зокрема великі Telegram-майданчики
+            на кшталт «Трухи»), які можуть розганяти потрібну картинку.
+          </p>
+          <p><strong>В’ячеслав Мішалов</strong> — майданчики, з яких часто стартують перші вкиди.</p>
+          <p>
+            Суть «тонкої гри» така: запустити версію, ніби «Арахамія зливає Мадяра». Якщо суспільство й
+            армія вибухнуть — можна сховатися за одним прізвищем. Якщо ніхто не захистить Мадяра —
+            відкривається шлях до впливу на СБС і на великі оборонні потоки навколо дронів.
+          </p>
+          <p>Чому це має хвилювати не «політиків», а звичайних людей?</p>
+          <p>
+            Бо <strong>Сили безпілотних систем і «Птахи Мадяра»</strong> — це не бізнес-проєкт. Це
+            підрозділи, які щодня б’ють по ворогу і тримають фронт. Коли під час війни починається
+            боротьба не з корупцією, а за контроль над ефективним командуванням і бюджетами, програє не
+            «один генерал». Програє країна: слабшає довіра, б’ють по тих, хто дає результат, а не по тих,
+            хто сидить у тіні.
+          </p>
+          <p>
+            Моя позиція проста. Я — не блогер і не партія. Я громадянка. У маніфесті я писала, чому більше
+            не можу лишатися аполітичною. Ось конкретний привід: чутки проти Мадяра я читаю не як
+            випадковість, а як спробу підібрати ключі до критично важливого сектору оборони.
+          </p>
+          <p>
+            Тому фіксую відкрито: будь-яка нова інформаційна атака на СБС чи на Роберта Бровді в цьому
+            сюжеті буде сприйматися як частина інтересів цієї зв’язки. Не тому, що «так зручно кричати», а
+            тому, що схема вже знайома — і ціна її для фронту занадто висока.
+          </p>
+          <p>
+            Нам потрібні ті, хто воює і будує систему перемоги. Не ті, хто ділить кормушку під шум чуток.
+          </p>
+        </div>
+      } @else {
+        <div class="final-body">
+          <p>
+            Rumors are circulating again in the Ukrainian media space: that the commander of the Unmanned
+            Systems Forces, Robert Brovdi (“Madyar”), is about to be removed. Many treat this as more noise.
+            But a scheme already stands behind such leaks. It was tested when pressure was applied to
+            Mykhailo Fedorov.
+          </p>
+          <p>Three people with different roles are now in focus:</p>
+          <p><strong>David Arakhamia</strong> — political pressure in government offices and parliament.</p>
+          <p>
+            <strong>Mykola Udiansky</strong> — money and media assets (including large Telegram platforms
+            such as “Trukha”) that can amplify the needed picture.
+          </p>
+          <p><strong>Viacheslav Mishalov</strong> — platforms from which first leaks often start.</p>
+          <p>
+            The “subtle game” is this: float a version that “Arakhamia is dumping Madyar.” If society and
+            the army explode — hide behind one surname. If no one defends Madyar — a path opens to influence
+            over the SBS and major defence flows around drones.
+          </p>
+          <p>Why should ordinary people care, not only “politicians”?</p>
+          <p>
+            Because the <strong>Unmanned Systems Forces and “Madyar’s Birds”</strong> are not a business
+            project. They are units that hit the enemy every day and hold the front. When wartime struggle
+            shifts from fighting corruption to controlling effective command and budgets, it is not “one
+            general” who loses. The country loses: trust weakens, and those who deliver results are hit —
+            not those who stay in the shadows.
+          </p>
+          <p>
+            My position is simple. I am not a blogger and not a party. I am a citizen. In the manifesto I
+            wrote why I can no longer remain apolitical. Here is a concrete reason: I read rumors against
+            Madyar not as coincidence, but as an attempt to pick the locks of a critical defence sector.
+          </p>
+          <p>
+            So I state it openly: any new information attack on the SBS or on Robert Brovdi in this plot
+            will be read as part of this network’s interests. Not because it is convenient to shout — but
+            because the scheme is already familiar, and its cost for the front is too high.
+          </p>
+          <p>
+            We need those who fight and build a system of victory. Not those who divide the trough under the
+            noise of rumors.
+          </p>
+        </div>
+      }
+    </section>
+  </main>
+</div>

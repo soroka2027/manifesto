@@ -1,0 +1,166 @@
+.page {
+  display: flex;
+  min-height: 100vh;
+  max-width: 1300px;
+  margin: 0 auto;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.04em;
+  background: #fff;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding: 1.6rem 2rem 2.4rem 2.2rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-title {
+  font-size: 28px;
+  font-weight: 600;
+  color: #101010;
+  margin: 0 0 0.75rem;
+}
+
+.section-intro {
+  margin: 0 0 1.25rem;
+  max-width: 640px;
+  font-size: 15px;
+  line-height: 150%;
+  color: #333;
+}
+
+.date {
+  margin: 0 0 0.45rem;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #888;
+}
+
+.article-title {
+  margin: 0 0 0.35rem;
+  max-width: 720px;
+  font-size: 20px;
+  font-weight: 650;
+  line-height: 135%;
+  color: #101010;
+}
+
+.process-label {
+  margin: 0 0 1.25rem;
+  font-size: 14px;
+  font-weight: 500;
+  color: #3CBCE7;
+}
+
+.chat-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+  max-width: 720px;
+}
+
+.message {
+  display: flex;
+  flex-direction: column;
+  max-width: 92%;
+
+  &.user {
+    align-self: flex-end;
+    align-items: flex-end;
+
+    .bubble {
+      background: #f8d7e4;
+      border-radius: 16px 16px 4px 16px;
+    }
+  }
+
+  &.grok {
+    align-self: flex-start;
+    align-items: flex-start;
+
+    .bubble {
+      background: #ececec;
+      border-radius: 16px 16px 16px 4px;
+    }
+  }
+}
+
+.bubble {
+  padding: 0.8rem 1.05rem;
+  font-size: 14.5px;
+  line-height: 150%;
+  color: #101010;
+  white-space: pre-wrap;
+}
+
+.final-result {
+  max-width: 720px;
+  padding: 1.15rem 1.2rem 1.3rem;
+  border-radius: 12px;
+  background: #fafafa;
+  border: 1px solid #eee;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.04);
+}
+
+.final-label {
+  margin: 0 0 0.85rem;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.final-body {
+  p {
+    margin: 0 0 0.85rem;
+    font-size: 15px;
+    line-height: 155%;
+    color: #1a1a1a;
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+
+  strong {
+    font-weight: 650;
+  }
+
+  a {
+    color: #3CBCE7;
+    font-weight: 600;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      color: #2aa8d4;
+    }
+  }
+}
+
+@media (max-width: 960px) {
+  .page {
+    flex-direction: column;
+  }
+
+  .content {
+    padding: 1.1rem 1rem 1.8rem;
+  }
+
+  .page-title {
+    font-size: 22px;
+  }
+
+  .article-title {
+    font-size: 18px;
+  }
+
+  .message {
+    max-width: 100%;
+  }
+}

@@ -57,6 +57,7 @@ export class SidebarComponent {
   menuItems = [
     { path: '/', labelUk: 'Головна', labelEn: 'Home', exact: true },
     { path: '/manifest', labelUk: 'Маніфест', labelEn: 'Manifesto', exact: false },
+    { path: '/my-move', labelUk: 'Мій хід', labelEn: 'My Move', exact: false },
     { path: '/behind-scenes', labelUk: 'За лаштунками', labelEn: 'Behind the Scenes', exact: false },
     { path: '/about', labelUk: 'Про автора', labelEn: 'About the Author', exact: false },
     { path: '/infospace', labelUk: 'Інфопростір', labelEn: 'Infospace', exact: false },
