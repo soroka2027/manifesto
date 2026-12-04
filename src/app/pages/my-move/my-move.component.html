@@ -11,37 +11,50 @@
     <h2 class="article-title">{{ articleTitle }}</h2>
     <p class="process-label">{{ processLabel }}</p>
 
-    <!-- Dialogue strip: Prompt & Answer pairs -->
     <div class="dialogue-stage" (mouseleave)="onStripLeave()">
       <div class="dialogue-strip" role="list">
-        @for (s of steps; track s.id; let i = $index) {
-          @if (i > 0 && s.kind === 'answer') {
+        @for (pair of pairs; track pair.pair) {
+          <div class="pair-group" role="group" [attr.aria-label]="'Pair ' + pair.pair">
+            <button
+              type="button"
+              class="step-item kind-prompt"
+              role="listitem"
+              [class.active]="activeId === pair.prompt.id"
+              [class.pending]="!pair.prompt.ready"
+              (mouseenter)="onStepEnter(pair.prompt)"
+              (click)="onStepActivate(pair.prompt, $event)"
+              [attr.aria-label]="currentLang === 'uk' ? pair.prompt.labelUk : pair.prompt.labelEn"
+              [attr.aria-expanded]="activeId === pair.prompt.id"
+              [disabled]="!pair.prompt.ready">
+              <div class="step-icon"><span>{{ pair.prompt.iconText }}</span></div>
+              <span class="step-name">{{ currentLang === 'uk' ? pair.prompt.labelUk : pair.prompt.labelEn }}</span>
+            </button>
+
             <span class="pair-amp" aria-hidden="true">&amp;</span>
-          }
-          <button
-            type="button"
-            class="step-item"
-            role="listitem"
-            [class.active]="activeId === s.id"
-            [class.kind-prompt]="s.kind === 'prompt'"
-            [class.kind-answer]="s.kind === 'answer'"
-            (mouseenter)="onStepEnter(s.id)"
-            (click)="onStepActivate(s.id, $event)"
-            [attr.aria-label]="currentLang === 'uk' ? s.labelUk : s.labelEn"
-            [attr.aria-expanded]="activeId === s.id">
-            <div class="step-icon">
-              <span>{{ s.iconText }}</span>
-            </div>
-            <span class="step-name">{{ currentLang === 'uk' ? s.labelUk : s.labelEn }}</span>
-          </button>
+
+            <button
+              type="button"
+              class="step-item kind-answer"
+              role="listitem"
+              [class.active]="activeId === pair.answer.id"
+              [class.pending]="!pair.answer.ready"
+              (mouseenter)="onStepEnter(pair.answer)"
+              (click)="onStepActivate(pair.answer, $event)"
+              [attr.aria-label]="currentLang === 'uk' ? pair.answer.labelUk : pair.answer.labelEn"
+              [attr.aria-expanded]="activeId === pair.answer.id"
+              [disabled]="!pair.answer.ready">
+              <div class="step-icon"><span>{{ pair.answer.iconText }}</span></div>
+              <span class="step-name">{{ currentLang === 'uk' ? pair.answer.labelUk : pair.answer.labelEn }}</span>
+            </button>
+          </div>
         }
       </div>
 
-      @if (active) {
+      @if (activeStep) {
         <div
           class="tip-pop"
-          [class.tip-prompt]="active.kind === 'prompt'"
-          [class.tip-answer]="active.kind === 'answer'"
+          [class.tip-prompt]="activeStep.kind === 'prompt'"
+          [class.tip-answer]="activeStep.kind === 'answer'"
           role="dialog"
           [attr.aria-label]="tipLabel"
           (mouseenter)="onTipEnter()"
