@@ -11,18 +11,45 @@
     <h2 class="article-title">{{ articleTitle }}</h2>
     <p class="process-label">{{ processLabel }}</p>
 
-    <div class="chat-block">
-      <div class="message user">
-        <div class="bubble">{{ prompt1 }}</div>
+    <!-- Dialogue strip: Prompt & Answer pairs -->
+    <div class="dialogue-stage" (mouseleave)="onStripLeave()">
+      <div class="dialogue-strip" role="list">
+        @for (s of steps; track s.id; let i = $index) {
+          @if (i > 0 && s.kind === 'answer') {
+            <span class="pair-amp" aria-hidden="true">&amp;</span>
+          }
+          <button
+            type="button"
+            class="step-item"
+            role="listitem"
+            [class.active]="activeId === s.id"
+            [class.kind-prompt]="s.kind === 'prompt'"
+            [class.kind-answer]="s.kind === 'answer'"
+            (mouseenter)="onStepEnter(s.id)"
+            (click)="onStepActivate(s.id, $event)"
+            [attr.aria-label]="currentLang === 'uk' ? s.labelUk : s.labelEn"
+            [attr.aria-expanded]="activeId === s.id">
+            <div class="step-icon">
+              <span>{{ s.iconText }}</span>
+            </div>
+            <span class="step-name">{{ currentLang === 'uk' ? s.labelUk : s.labelEn }}</span>
+          </button>
+        }
       </div>
 
-      <div class="message grok">
-        <div class="bubble">{{ answer1 }}</div>
-      </div>
-
-      <div class="message user">
-        <div class="bubble">{{ prompt2 }}</div>
-      </div>
+      @if (active) {
+        <div
+          class="tip-pop"
+          [class.tip-prompt]="active.kind === 'prompt'"
+          [class.tip-answer]="active.kind === 'answer'"
+          role="dialog"
+          [attr.aria-label]="tipLabel"
+          (mouseenter)="onTipEnter()"
+          (mouseleave)="onStripLeave()">
+          <div class="tip-title">{{ tipLabel }}</div>
+          <p class="tip-body">{{ tipBody }}</p>
+        </div>
+      }
     </div>
 
     <section class="final-result" aria-label="Final text">
@@ -49,11 +76,10 @@
           </p>
           <p>Чому це має хвилювати не «політиків», а звичайних людей?</p>
           <p>
-            Бо <strong>Сили безпілотних систем і «Птахи Мадяра»</strong> — це не бізнес-проєкт. Це
-            підрозділи, які щодня б’ють по ворогу і тримають фронт. Коли під час війни починається
-            боротьба не з корупцією, а за контроль над ефективним командуванням і бюджетами, програє не
-            «один генерал». Програє країна: слабшає довіра, б’ють по тих, хто дає результат, а не по тих,
-            хто сидить у тіні.
+            Бо <strong>Угруповання СБС</strong> — це не бізнес-проєкт. Це підрозділи, які щодня б’ють по
+            ворогу і тримають фронт. Коли під час війни починається боротьба не з корупцією, а за контроль
+            над ефективним командуванням і бюджетами, програє не «один генерал». Програє країна: слабшає
+            довіра, б’ють по тих, хто дає результат, а не по тих, хто сидить у тіні.
           </p>
           <p>
             Моя позиція проста. Я — не блогер і не партія. Я громадянка. У маніфесті я писала, чому більше
@@ -91,11 +117,10 @@
           </p>
           <p>Why should ordinary people care, not only “politicians”?</p>
           <p>
-            Because the <strong>Unmanned Systems Forces and “Madyar’s Birds”</strong> are not a business
-            project. They are units that hit the enemy every day and hold the front. When wartime struggle
-            shifts from fighting corruption to controlling effective command and budgets, it is not “one
-            general” who loses. The country loses: trust weakens, and those who deliver results are hit —
-            not those who stay in the shadows.
+            Because the <strong>SBS grouping</strong> is not a business project. These are units that hit
+            the enemy every day and hold the front. When wartime struggle shifts from fighting corruption to
+            controlling effective command and budgets, it is not “one general” who loses. The country loses:
+            trust weakens, and those who deliver results are hit — not those who stay in the shadows.
           </p>
           <p>
             My position is simple. I am not a blogger and not a party. I am a citizen. In the manifesto I
