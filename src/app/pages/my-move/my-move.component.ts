@@ -47,9 +47,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Промпт ${n}`,
           labelEn: `Prompt ${n}`,
           iconText: '?',
-          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n)
         },
         answer: {
           id: `a${n}`,
@@ -58,9 +58,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Відповідь ${n}`,
           labelEn: `Answer ${n}`,
           iconText: 'ШІ',
-          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13].includes(n)
         }
       });
     }
@@ -159,6 +159,38 @@ export class MyMoveComponent implements OnDestroy {
     list[8].answer.bodyEn =
       'In this context, media blackmail as a political business model includes:\n1. Creating an artificial conflict: by publicly accusing Arakhamia of trying to remove “Madyar,” the pool keeps both sides under pressure. Arakhamia gets a pretext to discuss the “Madyar problem” at the highest level under the cover of public resonance.\n\n2. Blackmail via a “double-edged sword”: one channel attacks (“US”), while another (“Trukha”) offers “media silence” or justification in exchange for concessions. In the SBS case, this is an attempt to force Robert Brovdi or AFU command into compromises on internal appointments or to accept specific drone-technology suppliers lobbied by the triad.';
 
+    
+    // Pair 10
+    list[9].prompt.bodyUk =
+      'Чого хочуть досягти через чутку: Арахамія виступає за відставку Мадяра?';
+    list[9].prompt.bodyEn =
+      'What do they want to achieve through the rumor that Arakhamia is pushing for Madyar’s resignation?';
+    list[9].answer.bodyUk =
+      'Запуск та активне розкручування чутки про те, що Давид Арахамія лобіює відставку командувача Сил безпілотних систем (СБС) Роберта Бровді («Мадяра»), є продуманою багатовекторною комбінацією.\nБенефіціари медіапулу намагаються досягти декількох головних цілей:\n\n1. Легалізація кадрового питання та легітимізація майбутньої відставки.\nОфіційно підняти питання про звільнення всенародно улюбленого й ефективного командира «Мадяра» на Банковій — це величезний репутаційний ризик.\nЗапустивши чутку через медіапул («УС» та «Труха»), організатори виносять тему в публічну площину. Суспільство та армію починають привчати до самої думки про те, що зміна керівництва СБС обговорюється на найвищому рівні. Тепер потенційну відставку Бровді можна буде списати не на кулуарні ігри за бюджет, а на «давній системний конфлікт у військово-політичному керівництві».\n\n2. Створення важелів шантажу та примус «Мадяра» до компромісів.\nСили безпілотних систем — це новостворений рід військ із колосальними бюджетами на закупівлю БПЛА, ІТ-інфраструктуру та розробки.\nРоберт Бровді є автономною фігурою, яка жорстко контролює прозорість цих процесів.\n\nМета: Постійно тримаючи «Мадяра» під прицілом медійних атак і чуток про звільнення, йому намагаються нав\'язати «мирову угоду» і показують: якщо він не погодиться на інтеграцію в СБС потрібних постачальників, виробників дронів чи кадрів, які лобіює група Арахамії-Удянського, медіапул запустить повноцінну кампанію з його дискредитації за тією ж схемою, за якою раніше змістили Михайла Федорова.';
+    list[9].answer.bodyEn =
+      'Launching and amplifying the rumor that David Arakhamia is lobbying for the resignation of SBS commander Robert Brovdi (“Madyar”) is a deliberate multi-vector combination.\nThe media-pool beneficiaries aim for several main goals:\n\n1. Legitimising a personnel issue and a future resignation.\nRaising the dismissal of a widely respected and effective commander on Bankova is a huge reputational risk.\nBy floating the rumor through the media pool (“US” and “Trukha”), organisers put the topic into the public arena. Society and the army are gradually accustomed to the idea that a change of SBS leadership is being discussed at the highest level. A potential Brovdi resignation can then be blamed not on behind-the-scenes budget games, but on a “long-standing systemic conflict in the military-political leadership.”\n\n2. Creating blackmail leverage and forcing “Madyar” into compromises.\nThe Unmanned Systems Forces are a newly created branch with huge budgets for UAVs, IT infrastructure and R&D.\nRobert Brovdi is an autonomous figure who tightly controls the transparency of these processes.\n\nGoal: by keeping “Madyar” under constant media fire and resignation rumors, they try to impose a “peace deal” and signal that if he does not accept the suppliers, drone makers or personnel lobbied by the Arakhamia–Udiansky group, the media pool will launch a full discrediting campaign — the same scheme used earlier to remove Mykhailo Fedorov.';
+
+    // Pair 11
+    list[10].prompt.bodyUk =
+      'Який сенс для цієї тріади Арахамія-Мішалов-Удянський спрямовувати суспільний гнів та концентрувати удар на Арахамії? І чому саме на ньому?';
+    list[10].prompt.bodyEn =
+      'What sense does it make for the Arakhamia–Mishalov–Udiansky triad to channel public anger and concentrate the blow on Arakhamia — and why on him specifically?';
+    list[10].answer.bodyUk =
+      'Сенс каналізації гніву та концентрації удару на Арахамії в даній схемі такий:\n\nРоберт Бровді («Мадяр») — це не просто військовий, це медійна фігура з колосальним рівнем суспільної довіри та підтримки серед військових. Будь-хто, хто зазіхне на його посаду, миттєво отримає репутаційну «ядерну зиму» та жорстку відповідь від його союзників (зокрема у технологічному та волонтерському секторі).\n\nСуть гри: Справжні замовники та вигодонабувачі можливого переформатування Сил безпілотних систем (СБС) хочуть залишатися в тіні.\n\nСпрямувавши чутки на Арахамію, вони концентрують увесь суспільний та кулуарний гнів на ньому. Арахамія виступає ідеальним громовідводом з огляду свого положення.';
+    list[10].answer.bodyEn =
+      'The point of channeling anger and concentrating the blow on Arakhamia in this scheme is as follows:\n\nRobert Brovdi (“Madyar”) is not just a military man — he is a media figure with huge public trust and support among service members. Anyone who reaches for his post instantly gets a reputational “nuclear winter” and a hard response from his allies (including in the tech and volunteer sectors).\n\nThe essence of the game: the real clients and beneficiaries of a possible SBS reformatting want to stay in the shadows.\n\nBy directing rumors at Arakhamia, they concentrate all public and behind-the-scenes anger on him. Given his position, Arakhamia is an ideal lightning rod.';
+
+    // Pair 12
+    list[11].prompt.bodyUk =
+      'Чому Арахамія не боїться, що вкид цієї чутки в інфопростір не нашкодить йому?';
+    list[11].prompt.bodyEn =
+      'Why is Arakhamia not afraid that planting this rumor in the information space will harm him?';
+    list[11].answer.bodyUk =
+      'Упевненість Давида Арахамії в тому, що цей інформаційний вкид не завдасть йому критичної шкоди, базується на специфіці його унікального політичного статусу в Україні станом на кінець 2026 року та особливостях роботи підконтрольного медіапулу.\nПолітик розраховує на кілька ключових факторів захисту:\n1. Повний контроль над інформприводом через власну екосистему. Це не стихійна атака незалежних розслідувачів, а контрольована операція.\n2. Абсолютна апаратна незамінність для Банкової. Сила Арахамії полягає не в публічному рейтингу, а в його ролі всередині Верховної Ради. Він є лідером монобільшості та головним архітектором збору голосів за стратегічні та непопулярні законопроєкти Офісу Президента.\n3. Імунітет до публічного негативу (ефект «тефлоновості»): він давно виробив тактику ігнорування або переведення подібних звинувачень у площину жарту чи «політичного тиску».\n4. Стратегія розмивання відповідальності. Вкид збудований за схемою «анонімних інсайдів».';
+    list[11].answer.bodyEn =
+      'David Arakhamia’s confidence that this information leak will not critically harm him rests on his unique political status in Ukraine as of late 2026 and on how the controlled media pool works.\nHe counts on several key protections:\n1. Full control of the news hook through his own ecosystem. This is not a spontaneous attack by independent investigators, but a controlled operation.\n2. Absolute institutional indispensability for Bankova. Arakhamia’s strength is not public ratings, but his role inside the Verkhovna Rada. He is the leader of the mono-majority and the main architect of votes for strategic and unpopular bills from the President’s Office.\n3. Immunity to public negativity (“Teflon” effect): he has long practiced ignoring such accusations or reframing them as a joke or “political pressure.”\n4. A strategy of diluting responsibility. The leak is built on “anonymous insider” framing.';
+
+    // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
