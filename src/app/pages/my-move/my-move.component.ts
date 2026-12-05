@@ -47,9 +47,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Промпт ${n}`,
           labelEn: `Prompt ${n}`,
           iconText: '?',
-          bodyUk: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 6, 7, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n)
         },
         answer: {
           id: `a${n}`,
@@ -58,9 +58,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Відповідь ${n}`,
           labelEn: `Answer ${n}`,
           iconText: 'ШІ',
-          bodyUk: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 6, 7, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 8, 9, 13].includes(n)
         }
       });
     }
@@ -138,6 +138,28 @@ export class MyMoveComponent implements OnDestroy {
     list[6].answer.bodyEn =
       'This is the most powerful shadow media conglomerate in the Ukrainian Telegram segment. The combined audience of the “Trukha” and “US” (Ukraina Seichas) networks, including regional branches, exceeds 10–12 million subscribers, allowing them to instantly shape the needed information agenda and apply coordinated pressure on military-political leadership.\n\nThis shared tool already proved its destructive effectiveness during Mykhailo Fedorov’s resignation; now the triad is trying to apply the same tested scheme of “hit jobs” and forced compromises against the newly created Unmanned Systems Forces.';
 
+    
+    // Pair 8
+    list[7].prompt.bodyUk =
+      'Розкажи докладніше про спільний інтерес «тріади» Арахамія - Удянський - Мішалов щодо контролю за ринком безпілотників та ІТ.';
+    list[7].prompt.bodyEn =
+      'Tell more about the shared interest of the Arakhamia–Udiansky–Mishalov “triad” in controlling the drone and IT market.';
+    list[7].answer.bodyUk =
+      'Мотив Арахамії та Удянського: як представники політичного та крипто-технологічного лобі, вони зацікавлені в тому, щоб фінансові потоки на оборонні технології, цифровізацію та закупівлю дронів проходили через підконтрольні їм урядові чи парламентські структури.\n\nЧому заважає «Мадяр»?\n\nСБС під керівництвом Бровді діють як самостійний, максимально незалежний військовий інститут із прямим виходом на президента. Окрім того, Мадяр має колосальний авторитет і самостійно збирає сотні мільйонів гривень напряму від суспільства, оминаючи будь-яких кулуарних посередників.\nЗміщення Мадяра або перепідпорядкування СБС відкриває шлях до контролю над багатомільярдним бюджетом технологічної війни.';
+    list[7].answer.bodyEn =
+      'The motive of Arakhamia and Udiansky: as representatives of a political and crypto-tech lobby, they want defence-technology, digitalisation and drone-procurement money to flow through government or parliamentary structures they control.\n\nWhy does “Madyar” get in the way?\n\nUnder Brovdi, the SBS operates as an independent military institution with a direct line to the president. Madyar also has huge public authority and raises hundreds of millions of hryvnias directly from society, bypassing any behind-the-scenes middlemen.\nRemoving Madyar or re-subordinating the SBS opens a path to control over the multi-billion budget of technological warfare.';
+
+    // Pair 9
+    list[8].prompt.bodyUk =
+      'Розкажи докладніше про медіашантаж як політичну бізнес-модель, що використовує «тріада» Арахамія - Удянський - Мішалов у своєму тиску на Роберта Бровді («Мадяра») та Сили безпілотних систем (СБС).';
+    list[8].prompt.bodyEn =
+      'Tell more about media blackmail as a political business model used by the Arakhamia–Udiansky–Mishalov “triad” in pressure on Robert Brovdi (“Madyar”) and the Unmanned Systems Forces (SBS).';
+    list[8].answer.bodyUk =
+      'У цьому контексті медіашантаж як політична бізнес-модель включає:\n1. Створення штучного конфлікту: Публічно звинувачуючи Арахамію у спробах змістити «Мадяра», пулу вдається тримати у напрузі обох суб\'єктів. Арахамія отримує привід для офіційного обговорення «проблеми Мадяра» на найвищому рівні під приводом суспільного резонансу.\n\n2. Шантаж через «двосічний меч»: Схема працює так: один канал атакує («УС»), а інший («Труха») пропонує «медійну тишу» чи виправдання в обмін на поступки. У випадку з СБС це спроба змусити Роберта Бровді або командування ЗСУ піти на компроміси щодо кадрових призначень усередині структури або погодитися на специфічних постачальників безпілотних технологій, яких лобіює тріада.';
+    list[8].answer.bodyEn =
+      'In this context, media blackmail as a political business model includes:\n1. Creating an artificial conflict: by publicly accusing Arakhamia of trying to remove “Madyar,” the pool keeps both sides under pressure. Arakhamia gets a pretext to discuss the “Madyar problem” at the highest level under the cover of public resonance.\n\n2. Blackmail via a “double-edged sword”: one channel attacks (“US”), while another (“Trukha”) offers “media silence” or justification in exchange for concessions. In the SBS case, this is an attempt to force Robert Brovdi or AFU command into compromises on internal appointments or to accept specific drone-technology suppliers lobbied by the triad.';
+
+    // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
