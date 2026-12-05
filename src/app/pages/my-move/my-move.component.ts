@@ -47,9 +47,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Промпт ${n}`,
           labelEn: `Prompt ${n}`,
           iconText: '?',
-          bodyUk: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 13].includes(n)
         },
         answer: {
           id: `a${n}`,
@@ -58,9 +58,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Відповідь ${n}`,
           labelEn: `Answer ${n}`,
           iconText: 'ШІ',
-          bodyUk: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 4, 5, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 6, 7, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 6, 7, 13].includes(n)
         }
       });
     }
@@ -117,6 +117,28 @@ export class MyMoveComponent implements OnDestroy {
     list[4].answer.bodyEn =
       '“Trukha” massively tied Mykhailo Fedorov to TCC scandals and discredited his reforms. Coordination of this attack was linked to the shared interests of large business groups that profit from military procurement, where Fedorov tried to break corruption schemes.\n\nIn April 2026, Mykola Udiansky — a well-known Kharkiv IT entrepreneur and crypto businessman — struck a deal worth millions of dollars (or billions of hryvnias) with the network’s founder, Maksym Lavrynenko.\nBehind Udiansky’s crypto investment in buying “Trukha” stood David Arakhamia himself, who uses this resource as a tool of media influence in internal political conflicts.\n\nIt was after this change of behind-the-scenes owners that the channel’s tone toward Fedorov’s reforms sharply turned into aggressive black PR.';
 
+    
+    // Pair 6
+    list[5].prompt.bodyUk =
+      'Які загальні інтереси Мішалова, Арахамії, Удянського щодо відставки Мадяра?';
+    list[5].prompt.bodyEn =
+      'What shared interests do Mishalov, Arakhamia and Udiansky have regarding Madyar’s resignation?';
+    list[5].answer.bodyUk =
+      'В\'ячеслава Мішалова, Давида Арахамію та Миколу Удянського об\'єднує спільна медійно-політична екосистема, яка використовується для скоординованих інформаційних кампаній у Telegram. Хоча кожен із них виконує свою роль, їхні спільні інтереси навколо тиску на Роберта Бровді («Мадяра») та Сили безпілотних систем (СБС) зводяться до трьох головних чинників:\n1. Спільний інструмент — Медіапул «Труха» та «УС».\n2. Спільний інтерес: Контроль за ринком безпілотників та ІТ.\n3. Медіашантаж як політична бізнес-модель.';
+    list[5].answer.bodyEn =
+      'Viacheslav Mishalov, David Arakhamia and Mykola Udiansky are united by a shared media-political ecosystem used for coordinated information campaigns on Telegram. Although each plays his own role, their common interests around pressure on Robert Brovdi (“Madyar”) and the Unmanned Systems Forces (SBS) come down to three main factors:\n1. Shared tool — the “Trukha” and “US” media pool.\n2. Shared interest: control of the drone and IT market.\n3. Media blackmail as a political business model.';
+
+    // Pair 7
+    list[6].prompt.bodyUk =
+      'Розкажи докладніше про спільний інструмент — Медіапул «Труха» та «УС», який використовує «тріада» Арахамія - Удянський - Мішалов у своєму тиску на Роберта Бровді («Мадяра») та Сили безпілотних систем (СБС).';
+    list[6].prompt.bodyEn =
+      'Tell more about the shared tool — the “Trukha” and “US” media pool — that the Arakhamia–Udiansky–Mishalov “triad” uses in pressure on Robert Brovdi (“Madyar”) and the Unmanned Systems Forces (SBS).';
+    list[6].answer.bodyUk =
+      'Це найпотужніший тіньовий медіаконгломерат в українському сегменті Telegram. Загальна аудиторія мереж «Труха» та «УС» (Украина Сейчас) разом із регіональними філіями перевищує 10–12 мільйонів підписників, що дозволяє їм миттєво формувати потрібний інформаційний порядок денний та здійснювати скоординований тиск на військово-політичне керівництво.\n\nЦей спільний інструмент довів свою руйнівну ефективність ще під час відставки Михайла Федорова, і зараз тріада намагається застосувати ту саму перевірену схему «кілерства» та примусу до компромісів проти новостворених Сил безпілотних систем.';
+    list[6].answer.bodyEn =
+      'This is the most powerful shadow media conglomerate in the Ukrainian Telegram segment. The combined audience of the “Trukha” and “US” (Ukraina Seichas) networks, including regional branches, exceeds 10–12 million subscribers, allowing them to instantly shape the needed information agenda and apply coordinated pressure on military-political leadership.\n\nThis shared tool already proved its destructive effectiveness during Mykhailo Fedorov’s resignation; now the triad is trying to apply the same tested scheme of “hit jobs” and forced compromises against the newly created Unmanned Systems Forces.';
+
+    // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
