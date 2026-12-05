@@ -47,9 +47,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Промпт ${n}`,
           labelEn: `Prompt ${n}`,
           iconText: '?',
-          bodyUk: [1, 2, 3, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 13].includes(n)
         },
         answer: {
           id: `a${n}`,
@@ -58,9 +58,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Відповідь ${n}`,
           labelEn: `Answer ${n}`,
           iconText: 'ШІ',
-          bodyUk: [1, 2, 3, 13].includes(n) ? '' : '…',
-          bodyEn: [1, 2, 3, 13].includes(n) ? '' : '…',
-          ready: [1, 2, 3, 13].includes(n)
+          bodyUk: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 4, 5, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 4, 5, 13].includes(n)
         }
       });
     }
@@ -96,6 +96,28 @@ export class MyMoveComponent implements OnDestroy {
     list[2].answer.bodyEn =
       'In the end we have a situation in which the media network controlled by Viacheslav Mishalov skillfully used real tension around drone procurement and the political weight of the SBS commander to take this confrontation into the public arena.';
 
+    
+    // Pair 4
+    list[3].prompt.bodyUk =
+      'Чи пов\'язують Мішалова з інтернет кампанією проти Михайла Федорова, у зв\'язку із його відставкою і картонковими протестами?';
+    list[3].prompt.bodyEn =
+      'Is Mishalov linked to the online campaign against Mykhailo Fedorov in connection with his resignation and the cardboard protests?';
+    list[3].answer.bodyUk =
+      'Так, В\'ячеслава Мішалова та підконтрольний йому Telegram-канал «Украина Сейчас» («УС») безпосередньо пов\'язують із медійною кампанією проти Михайла Федорова під час «Картонкового Майдану» в липні–серпні 2026 року.\n\nРесурси Мішалова брали активну участь у дискредитації та замовчуванні цих протестів.';
+    list[3].answer.bodyEn =
+      'Yes. Viacheslav Mishalov and the Telegram channel “Ukraina Seichas” (“US”), controlled by him, are directly linked to the media campaign against Mykhailo Fedorov during the “Cardboard Maidan” in July–August 2026.\n\nMishalov’s resources took an active part in discrediting and silencing those protests.';
+
+    // Pair 5
+    list[4].prompt.bodyUk =
+      'Як мережа «Труха» пов\'язана із хейтом і агресивними медіа атаками на Михайла Федорова і хто її власник?';
+    list[4].prompt.bodyEn =
+      'How is the “Trukha” network linked to hate and aggressive media attacks on Mykhailo Fedorov, and who owns it?';
+    list[4].answer.bodyUk =
+      '«Труха» масовано прив\'язувала Михайла Федорова до скандалів із ТЦК та дискредитувала його реформи. Координацію цієї атаки пов\'язували з об\'єднаними інтересами великих бізнес-груп, що заробляють на військових закупівлях, де Михайло Федоров намагався зламати корупційні схеми.\n\nУ квітні 2026 року Микола Удянський — відомий харківський IT-підприємець та криптобізнесмен уклав угоду на мільйони доларів (або мільярди гривень) із засновником мережі Максимом Лавриненком.\nЗа криптоінвестиціями Удянського у купівлю «Трухи» стояв безпосередньо Давид Арахамія, який використовує цей ресурс як інструмент медійного впливу у внутрішньополітичних протистояннях.\n\nСаме після цієї зміни кулуарних господарів тон каналу щодо реформ Федорова різко змінився на агресивний чорний піар.';
+    list[4].answer.bodyEn =
+      '“Trukha” massively tied Mykhailo Fedorov to TCC scandals and discredited his reforms. Coordination of this attack was linked to the shared interests of large business groups that profit from military procurement, where Fedorov tried to break corruption schemes.\n\nIn April 2026, Mykola Udiansky — a well-known Kharkiv IT entrepreneur and crypto businessman — struck a deal worth millions of dollars (or billions of hryvnias) with the network’s founder, Maksym Lavrynenko.\nBehind Udiansky’s crypto investment in buying “Trukha” stood David Arakhamia himself, who uses this resource as a tool of media influence in internal political conflicts.\n\nIt was after this change of behind-the-scenes owners that the channel’s tone toward Fedorov’s reforms sharply turned into aggressive black PR.';
+
+    // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     list[12].prompt.bodyUk =
