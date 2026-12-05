@@ -47,9 +47,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Промпт ${n}`,
           labelEn: `Prompt ${n}`,
           iconText: '?',
-          bodyUk: n === 1 || n === 13 ? '' : '…',
-          bodyEn: n === 1 || n === 13 ? '' : '…',
-          ready: n === 1 || n === 13
+          bodyUk: [1, 2, 3, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 13].includes(n)
         },
         answer: {
           id: `a${n}`,
@@ -58,9 +58,9 @@ export class MyMoveComponent implements OnDestroy {
           labelUk: `Відповідь ${n}`,
           labelEn: `Answer ${n}`,
           iconText: 'ШІ',
-          bodyUk: n === 1 || n === 13 ? '' : '…',
-          bodyEn: n === 1 || n === 13 ? '' : '…',
-          ready: n === 1 || n === 13
+          bodyUk: [1, 2, 3, 13].includes(n) ? '' : '…',
+          bodyEn: [1, 2, 3, 13].includes(n) ? '' : '…',
+          ready: [1, 2, 3, 13].includes(n)
         }
       });
     }
@@ -75,6 +75,28 @@ export class MyMoveComponent implements OnDestroy {
     list[0].answer.bodyEn =
       'The primary source of the leak was From.ua. The story was then reprinted by kp.ua, citing it.\n\nThe main Telegram amplifier that finally tied Madyar’s resignation to David Arakhamia was the large anonymous channel “US” (Ukraine Now), with over 1.4 million subscribers.';
 
+    
+    // Pair 2
+    list[1].prompt.bodyUk =
+      'Хто власник Telegram-каналу «УС» (Україна Зараз), на якому зв\'язали тему відставки Мадяра із іменем Арахамії?';
+    list[1].prompt.bodyEn =
+      'Who owns the Telegram channel “US” (Ukraine Now), which tied Madyar’s resignation to Arakhamia’s name?';
+    list[1].answer.bodyUk =
+      'Власником цього каналу за даними розслідувачів та політиків є В\'ячеслав Мішалов. Він має серйозні ресурси в інтернет-сфері, зокрема є співзасновником великого провайдера «Фрегат», і контролює низку анонімних інформаційних майданчиків.';
+    list[1].answer.bodyEn =
+      'According to investigators and politicians, the owner of this channel is Viacheslav Mishalov. He has significant resources in the internet sphere, including co-founding the large provider “Fregat”, and controls a number of anonymous information platforms.';
+
+    // Pair 3
+    list[2].prompt.bodyUk =
+      'Який у Мішалова може бути мотив поширювати у своїх медіа-ресурсах розповсюдження чуток, що Арахамія намагається змістити Мадяра?';
+    list[2].prompt.bodyEn =
+      'What motive might Mishalov have for spreading, through his media resources, rumors that Arakhamia is trying to remove Madyar?';
+    list[2].answer.bodyUk =
+      'У підсумку ми маємо ситуацію, в якій сітка медіаресурсів, підконтрольна В\'ячеславу Мішалову, майстерно використала реальне напруження навколо закупівель дронів і політичної ваги командувача СБС, щоб вивести це протистояння у публічне поле.';
+    list[2].answer.bodyEn =
+      'In the end we have a situation in which the media network controlled by Viacheslav Mishalov skillfully used real tension around drone procurement and the political weight of the SBS commander to take this confrontation into the public arena.';
+
+    // Pair 13 (replaces former pair-1 summary)
     // Pair 13 (replaces former pair-1 summary)
     list[12].prompt.bodyUk =
       'Якщо підсумувати, який зв\'язок між Мішаловим, Арахамією і Удянським щодо відставки Мадяра?';
