@@ -35,6 +35,18 @@
 
   .mt { margin-top: 1.5rem; }
 
+  .inline-manifest-link {
+    color: #3CBCE7;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    &:hover {
+      color: #2aa8d4;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
   .manifest-title {
     display: inline-block;
     font-family: 'Montserrat', sans-serif;
@@ -73,7 +85,19 @@
     max-width: 100%;
     p { font-size: 17px; }
     .lead { font-size: 20px; }
-    .manifest-title { font-size: 20px; }
+    .inline-manifest-link {
+    color: #3CBCE7;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    &:hover {
+      color: #2aa8d4;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  .manifest-title { font-size: 20px; }
   }
 }
 
@@ -82,6 +106,18 @@
   .text-block {
     p { font-size: 16px; }
     .lead { font-size: 18px; }
-    .manifest-title { font-size: 18px; }
+    .inline-manifest-link {
+    color: #3CBCE7;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+    &:hover {
+      color: #2aa8d4;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+  }
+
+  .manifest-title { font-size: 18px; }
   }
 }

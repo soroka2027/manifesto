@@ -14,31 +14,23 @@ export class HomeComponent {
   currentLang: 'uk' | 'en' = 'uk';
 
   textUk = {
-    p1: 'Я довго була аполітичною.',
-    p2: 'У тому сенсі, що я свідомо усунулася від контролю за політичними процесами, добровільно відмовилася від відповідальності за державний курс країни між виборами, і здебільшого мені було байдуже до діяльності державних інститутів.',
-    p3: 'На практиці моя аполітичність звучала десь так:',
-    p4: '«Усі вони однакові, яка різниця, хто при владі — декорації змінюються, суть залишається».',
-    p5: 'Особливості мого життя і моєї освіти сформували цю позицію.',
-    p6: 'Війна і топ-корупція під час війни показали мені, що аполітичність має свою ціну.',
-    p7: 'Написала статтю-маніфест:',
-    title: '«Війна як наслідок аполітичності»',
-    p8: 'Це не заклик на барикади у буквальному сенсі.',
-    p9: 'Це розповідь українки, яка усвідомила важливість своєї ролі у політиці, тому більше не мовчить, а діє.',
-    p10: 'Читайте. Думайте. Відчувайте. Дійте.'
+    p1: 'Мене звати Альона. Я професійний викладач вищої школи, кандидат соціологічних наук, доцент.',
+    p2: 'Освіта, професія і сім років у гештальт-терапії сформували мій спосіб бачити світ. Я була переконана, що барикади лише змінюють акторів на сцені, тоді як справжні ляльководи залишаються в тіні. Ця думка давала мені затишну внутрішню свободу, захист від розчарувань і залізне виправдання для моєї аполітичності.',
+    p3: 'Війна і топ-корупція під час війни показали мені справжню ціну мого вибору замовчування і бездіяльності. Адже корупція під час війни це вже не тільки про якість нашого життя - наші мізерні зарплати і пенсії, це про самі наші життя в обмін на казкове і миттєве збагачення топ-корупціонерів.',
+    p4a: 'Мій маніфест',
+    p4b: ' і цей застосунок це початок нового досвіду активного громадянства із усвідомленим вибором своєї політичної позиції.',
+    p4c: 'Мій вибір - освічена демократія, в якій кожен громадянин є дотичний до влади, тому що володіє дієвими інструментами контролю і впливу.',
+    p5: 'Читайте. Думайте. Відчувайте. Обирайте. Дійте.'
   };
 
   textEn = {
-    p1: 'I was apolitical for a long time.',
-    p2: 'In the sense that I consciously stepped away from monitoring political processes, voluntarily refused responsibility for the country’s course between elections, and for the most part was indifferent to the work of state institutions.',
-    p3: 'In practice my apoliticalness sounded something like this:',
-    p4: '“They are all the same; what difference does it make who is in power — the scenery changes, the essence remains.”',
-    p5: 'The circumstances of my life and education shaped this position.',
-    p6: 'War and top-level corruption during the war showed me that apoliticalness has a price.',
-    p7: 'I wrote a manifesto article:',
-    title: '“War as a Consequence of Apoliticalness”',
-    p8: 'This is not a call to the barricades in the literal sense.',
-    p9: 'This is the story of a Ukrainian woman who realized the importance of her role in politics, and therefore no longer remains silent, but acts.',
-    p10: 'Read. Think. Feel. Act.'
+    p1: 'My name is Alyona. I am a professional higher-education lecturer, Candidate of Sociological Sciences, Associate Professor.',
+    p2: 'Education, profession, and seven years in Gestalt therapy shaped how I see the world. I was convinced that barricades only change the actors on stage, while the real puppeteers stay in the shadows. That idea gave me a quiet inner freedom, protection from disappointment, and an iron excuse for my apolitical stance.',
+    p3: 'War and top-level corruption during the war showed me the real price of my choice to stay silent and inactive. Corruption in wartime is no longer only about the quality of our lives — our meagre salaries and pensions; it is about our very lives, traded for the fairy-tale, instant enrichment of top corrupt officials.',
+    p4a: 'My manifesto',
+    p4b: ' and this app are the start of a new experience of active citizenship with a conscious choice of political position.',
+    p4c: 'My choice is an educated democracy, in which every citizen is connected to power because they hold real tools of control and influence.',
+    p5: 'Read. Think. Feel. Choose. Act.'
   };
 
   get t() {
