@@ -26,14 +26,9 @@
     color: #232323;
   }
 
-  .lead {
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 140%;
-    color: #101010;
+  .mt {
+    margin-top: 1.5rem;
   }
-
-  .mt { margin-top: 1.5rem; }
 
   .inline-manifest-link {
     color: #3CBCE7;
@@ -42,34 +37,12 @@
     letter-spacing: 0.05em;
     text-decoration: none;
     transition: color 0.2s ease;
+
     &:hover {
       color: #2aa8d4;
       text-decoration: underline;
       cursor: pointer;
     }
-  }
-  }
-
-  .manifest-title {
-    display: inline-block;
-    font-family: 'Montserrat', sans-serif;
-    font-size: 22px;
-    font-weight: 600;
-    line-height: 140%;
-    letter-spacing: 0.05em;
-    color: #101010;
-    text-decoration: none;
-    margin: 0.5rem 0 1.2rem;
-    transition: color 0.25s ease;
-    &:hover { color: #3CBCE7; cursor: pointer; }
-  }
-
-  .quote-line {
-    font-style: italic;
-    color: #101010;
-    border-left: 3px solid #3CBCE7;
-    padding-left: 0.85rem;
-    margin: 0.4rem 0 0.9rem;
   }
 
   .call-to-action {
@@ -82,45 +55,47 @@
 }
 
 @media (max-width: 960px) {
-  .page { flex-direction: column; }
-  .content { padding: 1.8rem 1.4rem 2.5rem; }
-  .text-block {
-    max-width: 100%;
-    p { font-size: 17px; }
-    .lead { font-size: 20px; }
-    .inline-manifest-link {
-    color: #3CBCE7;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s ease;
-    &:hover {
-      color: #2aa8d4;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+  .page {
+    flex-direction: column;
   }
 
-  .manifest-title { font-size: 20px; }
+  .content {
+    padding: 1.8rem 1.4rem 2.5rem;
+  }
+
+  .text-block {
+    max-width: 100%;
+
+    p {
+      font-size: 17px;
+    }
+
+    .inline-manifest-link {
+      font-size: 17px;
+    }
+
+    .call-to-action {
+      font-size: 17px;
+    }
   }
 }
 
 @media (max-width: 480px) {
-  .content { padding: 1.4rem 1rem 2.2rem; }
-  .text-block {
-    p { font-size: 16px; }
-    .lead { font-size: 18px; }
-    .inline-manifest-link {
-    color: #3CBCE7;
-    font-weight: 600;
-    text-decoration: none;
-    transition: color 0.2s ease;
-    &:hover {
-      color: #2aa8d4;
-      text-decoration: underline;
-      cursor: pointer;
-    }
+  .content {
+    padding: 1.4rem 1rem 2.2rem;
   }
 
-  .manifest-title { font-size: 18px; }
+  .text-block {
+    p {
+      font-size: 16px;
+    }
+
+    .inline-manifest-link {
+      font-size: 16px;
+    }
+
+    .call-to-action {
+      font-size: 16px;
+    }
   }
 }
