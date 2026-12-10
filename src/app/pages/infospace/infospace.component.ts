@@ -43,6 +43,41 @@ export class InfospaceComponent implements OnDestroy {
 
   sources: SourceItem[] = [
     {
+      id: 'united24',
+      nameUk: 'UNITED24',
+      nameEn: 'UNITED24',
+      link: 'https://u24app.gov.ua/s/nxIQO0M3fF',
+      iconImg: 'assets/sources/12-u24.jpg',
+      iconText: 'U24',
+      iconBg: '#0057b7',
+      iconColor: '#ffd700',
+      preview1: 'assets/sources/12-u24-preview1.jpg',
+      preview2: 'assets/sources/12-u24-preview2.jpg',
+      cardTitleUk: 'UNITED24 — допомога ЗСУ напряму',
+      cardTitleEn: 'UNITED24 — support for the Armed Forces, directly',
+      commentUk:
+        'Додаток UNITED24 — це швидкий і зручний спосіб підтримати захисників України без посередників. Кошти надходять напряму до підрозділів на передовій, тож тобі більше не потрібно шукати окремі збори чи непокоїтися щодо їхньої прозорості.',
+      commentEn:
+        'The UNITED24 app is a fast, convenient way to support Ukraine’s defenders without intermediaries. Funds go directly to units on the front line, so you no longer need to hunt for separate fundraisers or worry about their transparency.'
+    },
+    {
+      id: 'tytanovi',
+      nameUk: 'TYTANOVI',
+      nameEn: 'TYTANOVI',
+      link: 'https://youtube.com/@tytanovi-rehab',
+      iconImg: 'assets/sources/14-tytanovi.jpg',
+      iconText: 'Т',
+      iconBg: '#2d3436',
+      iconColor: '#dfe6e9',
+      preview1: 'assets/sources/14-tytanovi-preview1.jpg',
+      cardTitleUk: 'Канал протезно-реабілітаційного центру TYTANOVI',
+      cardTitleEn: 'Channel of the TYTANOVI prosthetic rehabilitation center',
+      commentUk:
+        'Велика вдячність і шана нашим Захисникам!\nСил Вам і благополучного відновлення!',
+      commentEn:
+        'Deep gratitude and respect to our Defenders!\nStrength to you and a successful recovery!'
+    },
+    {
       id: 'kartonky',
       nameUk: 'Картонки',
       nameEn: 'Kartonky',
@@ -227,24 +262,6 @@ export class InfospaceComponent implements OnDestroy {
       commentEn: 'Radio NV YouTube channel.'
     },
     {
-      id: 'united24',
-      nameUk: 'UNITED24',
-      nameEn: 'UNITED24',
-      link: 'https://u24app.gov.ua/s/nxIQO0M3fF',
-      iconImg: 'assets/sources/12-u24.jpg',
-      iconText: 'U24',
-      iconBg: '#0057b7',
-      iconColor: '#ffd700',
-      preview1: 'assets/sources/12-u24-preview1.jpg',
-      preview2: 'assets/sources/12-u24-preview2.jpg',
-      cardTitleUk: 'UNITED24 — допомога ЗСУ напряму',
-      cardTitleEn: 'UNITED24 — support for the Armed Forces, directly',
-      commentUk:
-        'Додаток UNITED24 — це швидкий і зручний спосіб підтримати захисників України без посередників. Кошти надходять напряму до підрозділів на передовій, тож тобі більше не потрібно шукати окремі збори чи непокоїтися щодо їхньої прозорості.',
-      commentEn:
-        'The UNITED24 app is a fast, convenient way to support Ukraine’s defenders without intermediaries. Funds go directly to units on the front line, so you no longer need to hunt for separate fundraisers or worry about their transparency.'
-    },
-    {
       id: 'bihus',
       nameUk: 'BIHUS Info',
       nameEn: 'BIHUS Info',
@@ -260,23 +277,6 @@ export class InfospaceComponent implements OnDestroy {
         'Дякую, BIHUS Info!\n\nWahnsinn! Цей безкінечний як ця війна серіал про Зе-епоху - un genre trash-absurde-cringe-horreur.\n\nЗе-ельдорадо для Зе-обраних під Зе-парасолькою у Зе-раю.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.\n\nУ Зе-соцліфті від безробітної Зе-красотулі до Зе-депутатки і Зе-світськоїлевиці.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.',
       commentEn:
         'Thank you, BIHUS Info!\n\nWahnsinn! This endless-as-the-war series about the Ze-era — un genre trash-absurde-cringe-horreur.\n\nA Ze-eldorado for the Ze-chosen under the Ze-umbrella in Ze-paradise.\nAnd for the people — an endless war and a monthly pension of 50 euros.\n\nIn the Ze-social lift from an unemployed Ze-beauty to a Ze-MP and Ze-society lioness.\nAnd for the people — an endless war and a monthly pension of 50 euros.'
-    },
-    {
-      id: 'tytanovi',
-      nameUk: 'TYTANOVI',
-      nameEn: 'TYTANOVI',
-      link: 'https://youtube.com/@tytanovi-rehab',
-      iconImg: 'assets/sources/14-tytanovi.jpg',
-      iconText: 'Т',
-      iconBg: '#2d3436',
-      iconColor: '#dfe6e9',
-      preview1: 'assets/sources/14-tytanovi-preview1.jpg',
-      cardTitleUk: 'Канал протезно-реабілітаційного центру TYTANOVI',
-      cardTitleEn: 'Channel of the TYTANOVI prosthetic rehabilitation center',
-      commentUk:
-        'Велика вдячність і шана нашим Захисникам!\nСил Вам і благополучного відновлення!',
-      commentEn:
-        'Deep gratitude and respect to our Defenders!\nStrength to you and a successful recovery!'
     }
   ];
 
