@@ -276,6 +276,37 @@ export class InfospaceComponent implements OnDestroy {
         'Дякую, BIHUS Info!\n\nWahnsinn! Цей безкінечний як ця війна серіал про Зе-епоху - un genre trash-absurde-cringe-horreur.\n\nЗе-ельдорадо для Зе-обраних під Зе-парасолькою у Зе-раю.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.\n\nУ Зе-соцліфті від безробітної Зе-красотулі до Зе-депутатки і Зе-світськоїлевиці.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.',
       commentEn:
         'Thank you, BIHUS Info!\n\nWahnsinn! This endless-as-the-war series about the Ze-era — un genre trash-absurde-cringe-horreur.\n\nA Ze-eldorado for the Ze-chosen under the Ze-umbrella in Ze-paradise.\nAnd for the people — an endless war and a monthly pension of 50 euros.\n\nIn the Ze-social lift from an unemployed Ze-beauty to a Ze-MP and Ze-society lioness.\nAnd for the people — an endless war and a monthly pension of 50 euros.'
+    },
+    {
+      id: 'showbisyky',
+      nameUk: 'ШОУБІСИКИ',
+      nameEn: 'SHOWBISYKY',
+      link: 'https://youtube.com/@show_bisyky',
+      iconImg: 'assets/sources/15-showbisyky.jpg',
+      iconText: 'ШБ',
+      iconBg: '#111111',
+      iconColor: '#ffffff',
+      cardTitleUk: 'YouTube-канал ШОУБІСИКИ',
+      cardTitleEn: 'YouTube channel SHOWBISYKY',
+      commentUk: '',
+      commentEn: ''
+    },
+    {
+      id: 'espreso',
+      nameUk: 'Espreso.TV',
+      nameEn: 'Espreso.TV',
+      link: 'https://youtube.com/@espresotv',
+      iconImg: 'assets/sources/16-espreso.jpg',
+      iconText: 'E',
+      iconBg: '#0b7a4b',
+      iconColor: '#ffffff',
+      preview1: 'assets/sources/16-espreso-preview1.jpg',
+      cardTitleUk: 'YouTube-канал Espreso.TV',
+      cardTitleEn: 'YouTube channel Espreso.TV',
+      commentUk:
+        'Важливо переймати успішний досвід країн, які раніше стикнулися з нашими проблемами.<br>Нащо витрачати цінні ресурси: часу, енергії і грошей, щоб заново винаходити велосипед.<br><br>Дякую, Espreso.TV!<br>Дякую, Віталію!<br>Рекомендую усім <a href="https://youtu.be/a02MCDmLjzA" target="_blank" rel="noopener noreferrer">подивитися цей випуск</a>.<br><br>Віталій Портников пояснює різницю між військовою та політичною цензурою, наводить приклади з досвіду ізраїльських медіа та розповідає, чому журналісти мають говорити про неефективність влади навіть під час війни.',
+      commentEn:
+        'It is important to adopt the successful experience of countries that faced our problems earlier.<br>Why spend precious resources — time, energy and money — reinventing the wheel.<br><br>Thank you, Espreso.TV!<br>Thank you, Vitaly!<br>I recommend everyone <a href="https://youtu.be/a02MCDmLjzA" target="_blank" rel="noopener noreferrer">watch this episode</a>.<br><br>Vitaly Portnykov explains the difference between military and political censorship, gives examples from Israeli media experience, and tells why journalists must talk about government inefficiency even during war.'
     }
   ];
 
