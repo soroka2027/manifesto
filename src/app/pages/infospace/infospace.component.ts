@@ -52,7 +52,6 @@ export class InfospaceComponent implements OnDestroy {
       iconBg: '#0057b7',
       iconColor: '#ffd700',
       preview1: 'assets/sources/12-u24-preview1.jpg',
-      preview2: 'assets/sources/12-u24-preview2.jpg',
       cardTitleUk: 'UNITED24 — допомога ЗСУ напряму',
       cardTitleEn: 'UNITED24 — support for the Armed Forces, directly',
       commentUk:
