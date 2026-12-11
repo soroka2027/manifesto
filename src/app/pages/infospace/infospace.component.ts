@@ -60,21 +60,21 @@ export class InfospaceComponent implements OnDestroy {
         'The UNITED24 app is a fast, convenient way to support Ukraine’s defenders without intermediaries. Funds go directly to units on the front line, so you no longer need to hunt for separate fundraisers or worry about their transparency.'
     },
     {
-      id: 'tytanovi',
-      nameUk: 'TYTANOVI',
-      nameEn: 'TYTANOVI',
-      link: 'https://youtube.com/@tytanovi-rehab',
-      iconImg: 'assets/sources/14-tytanovi.jpg',
-      iconText: 'Т',
-      iconBg: '#2d3436',
-      iconColor: '#dfe6e9',
-      preview1: 'assets/sources/14-tytanovi-preview1.jpg',
-      cardTitleUk: 'Канал протезно-реабілітаційного центру TYTANOVI',
-      cardTitleEn: 'Channel of the TYTANOVI prosthetic rehabilitation center',
+      id: 'bihus',
+      nameUk: 'BIHUS Info',
+      nameEn: 'BIHUS Info',
+      link: 'https://youtube.com/@bihusinfo',
+      iconImg: 'assets/sources/13-bihus_info.jpg',
+      iconText: 'Б',
+      iconBg: '#f5c518',
+      iconColor: '#111111',
+      preview1: 'assets/sources/13-bihus-preview1.jpg',
+      cardTitleUk: 'BIHUS Info',
+      cardTitleEn: 'BIHUS Info',
       commentUk:
-        'Велика вдячність і шана нашим Захисникам!\nСил Вам і благополучного відновлення!',
+        'Дякую, BIHUS Info!\n\nWahnsinn! Цей безкінечний як ця війна серіал про Зе-епоху - un genre trash-absurde-cringe-horreur.\n\nЗе-ельдорадо для Зе-обраних під Зе-парасолькою у Зе-раю.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.\n\nУ Зе-соцліфті від безробітної Зе-красотулі до Зе-депутатки і Зе-світськоїлевиці.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.',
       commentEn:
-        'Deep gratitude and respect to our Defenders!\nStrength to you and a successful recovery!'
+        'Thank you, BIHUS Info!\n\nWahnsinn! This endless-as-the-war series about the Ze-era — un genre trash-absurde-cringe-horreur.\n\nA Ze-eldorado for the Ze-chosen under the Ze-umbrella in Ze-paradise.\nAnd for the people — an endless war and a monthly pension of 50 euros.\n\nIn the Ze-social lift from an unemployed Ze-beauty to a Ze-MP and Ze-society lioness.\nAnd for the people — an endless war and a monthly pension of 50 euros.'
     },
     {
       id: 'kartonky',
@@ -261,21 +261,21 @@ export class InfospaceComponent implements OnDestroy {
       commentEn: 'Radio NV YouTube channel.'
     },
     {
-      id: 'bihus',
-      nameUk: 'BIHUS Info',
-      nameEn: 'BIHUS Info',
-      link: 'https://youtube.com/@bihusinfo',
-      iconImg: 'assets/sources/13-bihus_info.jpg',
-      iconText: 'Б',
-      iconBg: '#f5c518',
-      iconColor: '#111111',
-      preview1: 'assets/sources/13-bihus-preview1.jpg',
-      cardTitleUk: 'BIHUS Info',
-      cardTitleEn: 'BIHUS Info',
+      id: 'tytanovi',
+      nameUk: 'TYTANOVI',
+      nameEn: 'TYTANOVI',
+      link: 'https://youtube.com/@tytanovi-rehab',
+      iconImg: 'assets/sources/14-tytanovi.jpg',
+      iconText: 'Т',
+      iconBg: '#2d3436',
+      iconColor: '#dfe6e9',
+      preview1: 'assets/sources/14-tytanovi-preview1.jpg',
+      cardTitleUk: 'Канал протезно-реабілітаційного центру TYTANOVI',
+      cardTitleEn: 'Channel of the TYTANOVI prosthetic rehabilitation center',
       commentUk:
-        'Дякую, BIHUS Info!\n\nWahnsinn! Цей безкінечний як ця війна серіал про Зе-епоху - un genre trash-absurde-cringe-horreur.\n\nЗе-ельдорадо для Зе-обраних під Зе-парасолькою у Зе-раю.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.\n\nУ Зе-соцліфті від безробітної Зе-красотулі до Зе-депутатки і Зе-світськоїлевиці.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.',
+        'Велика вдячність і шана нашим Захисникам!\nСил Вам і благополучного відновлення!',
       commentEn:
-        'Thank you, BIHUS Info!\n\nWahnsinn! This endless-as-the-war series about the Ze-era — un genre trash-absurde-cringe-horreur.\n\nA Ze-eldorado for the Ze-chosen under the Ze-umbrella in Ze-paradise.\nAnd for the people — an endless war and a monthly pension of 50 euros.\n\nIn the Ze-social lift from an unemployed Ze-beauty to a Ze-MP and Ze-society lioness.\nAnd for the people — an endless war and a monthly pension of 50 euros.'
+        'Deep gratitude and respect to our Defenders!\nStrength to you and a successful recovery!'
     },
     {
       id: 'showbisyky',
