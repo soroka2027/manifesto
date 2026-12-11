@@ -1,32 +1,125 @@
 <div class="page">
   <app-sidebar [lang]="currentLang" (langChange)="switchLang($event)"></app-sidebar>
 
-  <main class="content">
-    <h1 class="page-title">{{ title }}</h1>
+  <main class="content" [class.overlay-open]="openStep !== null || finalOpen">
+    <h1 class="page-title">{{ pageTitle }}</h1>
+    <h2 class="manifesto-title">{{ manifestoTitle }}</h2>
 
-    <div class="text-block">
-      @for (p of paragraphs; track $index) {
-        <p>{{ p }}</p>
-      }
-    </div>
-
-    <div class="page-switcher">
-      <button class="nav-btn" (click)="prev()" [disabled]="currentPage === 0" aria-label="Previous">«</button>
-
-      @for (item of visiblePages; track $index) {
-        @if (item === 'ellipsis') {
-          <span class="ellipsis">…</span>
-        } @else {
+    <div class="steps-list">
+      @for (step of steps; track step.id) {
+        <div class="step-row" [class.done]="completed.has(step.id)">
+          <div class="step-main">
+            <span class="step-index">
+              {{ currentLang === 'uk' ? 'Крок' : 'Step' }} {{ roman(step.id) }}.
+            </span>
+            <strong class="step-name">{{ currentLang === 'uk' ? step.titleUk : step.titleEn }}</strong>
+            <button
+              type="button"
+              class="listen-btn"
+              (click)="onListenClick($event, step.id)"
+              [attr.aria-label]="currentLang === 'uk' ? 'Прослухати' : 'Listen'">
+              <span aria-hidden="true">🎧</span>
+            </button>
+          </div>
           <button
-            class="page-btn"
-            [class.active]="currentPage === item"
-            (click)="goToPage(item)">
-            {{ item + 1 }}
+            type="button"
+            class="go-btn"
+            (click)="openSheet(step.id)"
+            [attr.aria-expanded]="openStep === step.id">
+            {{ currentLang === 'uk' ? 'Ходімо' : 'Let’s go' }}
+            <span class="go-arrow" aria-hidden="true">→</span>
           </button>
-        }
+        </div>
       }
-
-      <button class="nav-btn" (click)="next()" [disabled]="currentPage === totalPages - 1" aria-label="Next">»</button>
     </div>
+
+    @if (allStepsDone) {
+      <button type="button" class="final-link" (click)="openFinal()">
+        {{ currentLang === 'uk' ? 'Фінальний текст маніфесту' : 'Final manifesto text' }}
+      </button>
+    }
+
+    <!-- Step sheet -->
+    @if (currentStep; as step) {
+      <section class="sheet" role="dialog" [attr.aria-label]="stepLabel(step)">
+        <header class="sheet-bar">
+          <button type="button" class="sheet-exit" (click)="closeSheet()">
+            ← {{ currentLang === 'uk' ? 'Вихід' : 'Exit' }}
+          </button>
+          <button
+            type="button"
+            class="sheet-x"
+            (click)="closeSheet()"
+            [attr.aria-label]="currentLang === 'uk' ? 'Закрити' : 'Close'">
+            ×
+          </button>
+        </header>
+
+        <div class="sheet-body">
+          <h3 class="sheet-title">{{ manifestoTitle }}</h3>
+          <p class="sheet-step-label">
+            {{ currentLang === 'uk' ? 'Крок' : 'Step' }} {{ roman(step.id) }}.
+            <strong>{{ currentLang === 'uk' ? step.titleUk : step.titleEn }}</strong>
+            <button
+              type="button"
+              class="listen-btn inline"
+              (click)="onListenClick($event, step.id)"
+              [attr.aria-label]="currentLang === 'uk' ? 'Прослухати' : 'Listen'">
+              <span aria-hidden="true">🎧</span>
+            </button>
+          </p>
+
+          @for (p of stepBodies; track $index) {
+            <p class="sheet-p">{{ p }}</p>
+          }
+
+          @if (step.id < 5) {
+            <button type="button" class="go-btn next-step" (click)="goNextFromSheet()">
+              {{ currentLang === 'uk' ? 'Крок' : 'Step' }} {{ roman(step.id + 1) }}.
+              <strong>{{ currentLang === 'uk' ? steps[step.id].titleUk : steps[step.id].titleEn }}</strong>
+              <span class="go-arrow" aria-hidden="true">→</span>
+            </button>
+          } @else if (allStepsDone) {
+            <button type="button" class="final-link in-sheet" (click)="openFinal()">
+              {{ currentLang === 'uk' ? 'Фінальний текст маніфесту' : 'Final manifesto text' }}
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Final text sheet -->
+    @if (finalOpen) {
+      <section
+        class="sheet final-sheet"
+        role="dialog"
+        [attr.aria-label]="currentLang === 'uk' ? 'Фінальний текст маніфесту' : 'Final manifesto text'">
+        <header class="sheet-bar">
+          <button type="button" class="sheet-exit" (click)="closeFinal()">
+            ← {{ currentLang === 'uk' ? 'Вихід' : 'Exit' }}
+          </button>
+          <button
+            type="button"
+            class="sheet-x"
+            (click)="closeFinal()"
+            [attr.aria-label]="currentLang === 'uk' ? 'Закрити' : 'Close'">
+            ×
+          </button>
+        </header>
+
+        <div class="sheet-body">
+          <h3 class="sheet-title">{{ manifestoTitle }}</h3>
+          @for (p of finalBodies; track $index) {
+            <p class="sheet-p" [class.section-mark]="p === 'Топ-корупція' || p === 'Терапія' || p === 'Освічена демократія' || p === 'Top corruption' || p === 'Therapy' || p === 'Educated democracy'">
+              @if (p === 'Топ-корупція' || p === 'Терапія' || p === 'Освічена демократія' || p === 'Top corruption' || p === 'Therapy' || p === 'Educated democracy') {
+                <strong>{{ p }}</strong>
+              } @else {
+                {{ p }}
+              }
+            </p>
+          }
+        </div>
+      </section>
+    }
   </main>
 </div>
