@@ -4,6 +4,7 @@
   <main class="content" [class.overlay-open]="openStep !== null || finalOpen">
     <h1 class="page-title">{{ pageTitle }}</h1>
     <h2 class="manifesto-title">{{ manifestoTitle }}</h2>
+    <p class="guide-phrase">{{ guidePhrase }}</p>
 
     <div class="steps-list">
       @for (step of steps; track step.id) {

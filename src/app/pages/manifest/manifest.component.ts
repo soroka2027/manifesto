@@ -147,6 +147,12 @@ export class ManifestComponent {
       : 'War as a Consequence of Apoliticalness';
   }
 
+  get guidePhrase() {
+    return this.currentLang === 'uk'
+      ? 'Разом, крок за кроком, збираймо фінальний текст маніфесту.'
+      : 'Together, step by step, let us assemble the final text of the manifesto.';
+  }
+
   get allStepsDone(): boolean {
     return [1, 2, 3, 4, 5].every((id) => this.completed.has(id));
   }
