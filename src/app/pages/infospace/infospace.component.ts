@@ -291,10 +291,13 @@ export class InfospaceComponent implements OnDestroy {
       iconText: 'ШБ',
       iconBg: '#111111',
       iconColor: '#ffffff',
+      preview1: 'assets/sources/15-showbisyky-preview1.jpg',
       cardTitleUk: 'YouTube-канал ШОУБІСИКИ',
       cardTitleEn: 'YouTube channel SHOWBISYKY',
-      commentUk: '',
-      commentEn: ''
+      commentUk:
+        'Якщо втомилися від цілодобових бомбардувань і смертей навколо й невпинно шукаєте відповідь на запитання <strong>«Кому в Зе-епоху жити добре?»</strong>, то <a href="https://youtu.be/FiCpeSWwsG8" target="_blank" rel="noopener noreferrer">цей випуск</a> саме для Вас.<br><br>Дякую, Марино!<br>Чим далі в ліс, тим абсурднішою стає жаба. З огляду на невимовну ціну її квакання, її авторитарна пиха та ілюзія, що лише вона знає «як краще», здаються злочином.<br><br>І ні, я досі не в захваті від смажених жаб… Але коли за справу береться такий «Chef» — це просто chef-d\'œuvre! 🤌✨ Bon appétit!',
+      commentEn:
+        'If you are tired of round-the-clock shelling and death around you and keep looking for an answer to <strong>“Who lives well in the Ze-era?”</strong>, then <a href="https://youtu.be/FiCpeSWwsG8" target="_blank" rel="noopener noreferrer">this episode</a> is for you.<br><br>Thank you, Maryna!<br>The deeper into the woods, the more absurd the frog becomes. Given the unspeakable price of its croaking, its authoritarian arrogance and the illusion that only it knows “what’s best” look like a crime.<br><br>And no, I am still not a fan of fried frogs… But when a “Chef” like this takes over — it is simply a chef-d\'œuvre! 🤌✨ Bon appétit!'
     },
     {
       id: 'espreso',
