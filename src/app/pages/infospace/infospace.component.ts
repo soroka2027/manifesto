@@ -13,10 +13,14 @@ interface SourceItem {
   iconColor: string;
   preview1?: string;
   preview2?: string;
-  cardTitleUk: string;
-  cardTitleEn: string;
+  /** Instagram-style slides in tip */
+  slides?: string[];
   commentUk: string;
   commentEn: string;
+  commentAfterUk?: string;
+  commentAfterEn?: string;
+  cardTitleUk: string;
+  cardTitleEn: string;
 }
 
 @Component({
@@ -30,6 +34,7 @@ export class InfospaceComponent implements OnDestroy {
   @ViewChild('heroBlock') heroBlock?: ElementRef<HTMLElement>;
   currentLang: 'uk' | 'en' = 'uk';
   activeId: string | null = null;
+  slideIndex = 0;
   tipTop = 0;
   tipLeft = 0;
   showDesktopTip = false;
@@ -69,8 +74,8 @@ export class InfospaceComponent implements OnDestroy {
       iconBg: '#f5c518',
       iconColor: '#111111',
       preview1: 'assets/sources/13-bihus-preview1.jpg',
-      cardTitleUk: 'BIHUS Info',
-      cardTitleEn: 'BIHUS Info',
+      cardTitleUk: 'Офіційний канал проєкту BIHUS.Info',
+      cardTitleEn: 'Official channel of the BIHUS.Info project',
       commentUk:
         'Дякую, BIHUS Info!\n\nWahnsinn! Цей безкінечний як ця війна серіал про Зе-епоху - un genre trash-absurde-cringe-horreur.\n\nЗе-ельдорадо для Зе-обраних під Зе-парасолькою у Зе-раю.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.\n\nУ Зе-соцліфті від безробітної Зе-красотулі до Зе-депутатки і Зе-світськоїлевиці.\nА народу - безкінечна війна і пенсія на місяць у 50 євро.',
       commentEn:
@@ -307,8 +312,51 @@ export class InfospaceComponent implements OnDestroy {
         'Важливо переймати успішний досвід країн, які раніше стикнулися з нашими проблемами.<br>Нащо витрачати цінні ресурси: часу, енергії і грошей, щоб заново винаходити велосипед.<br><br>Дякую, Espreso.TV!<br>Дякую, Віталію!<br>Рекомендую усім <a href="https://youtu.be/a02MCDmLjzA" target="_blank" rel="noopener noreferrer">подивитися цей випуск</a>.<br><br>Віталій Портников пояснює різницю між військовою та політичною цензурою, наводить приклади з досвіду ізраїльських медіа та розповідає, чому журналісти мають говорити про неефективність влади навіть під час війни.',
       commentEn:
         'It is important to adopt the successful experience of countries that faced our problems earlier.<br>Why spend precious resources — time, energy and money — reinventing the wheel.<br><br>Thank you, Espreso.TV!<br>Thank you, Vitaly!<br>I recommend everyone <a href="https://youtu.be/a02MCDmLjzA" target="_blank" rel="noopener noreferrer">watch this episode</a>.<br><br>Vitaly Portnykov explains the difference between military and political censorship, gives examples from Israeli media experience, and tells why journalists must talk about government inefficiency even during war.'
+    },
+    {
+      id: 'butusov',
+      nameUk: 'Бутусов Плюс',
+      nameEn: 'Butusov Plus',
+      link: 'http://www.youtube.com/@ButusovPlus',
+      iconImg: 'assets/sources/17-butusov.jpg',
+      iconText: 'Б+',
+      iconBg: '#1a1a1a',
+      iconColor: '#fff',
+      preview1: 'assets/sources/17-butusov-preview1.jpg',
+      slides: [
+        'assets/sources/17-butusov-slide1.jpg',
+        'assets/sources/17-butusov-slide2.jpg',
+        'assets/sources/17-butusov-slide3.jpg',
+        'assets/sources/17-butusov-slide4.jpg'
+      ],
+      cardTitleUk: 'YouTube-канал Бутусов Плюс',
+      cardTitleEn: 'YouTube channel Butusov Plus',
+      commentUk:
+        'Україна у війні! Важкі часи, і кожна копійка на рахунку. Тому платникам податків необхідно знати, скільки їм обходиться шикарне життя топ-посадовців СБУ — зокрема забезпечення цього конкретного держслужбовця, генерала СБУ Дуки. Для нього мільйон — дрібниця, «такі собі гроші». Але в Україні мінімальна пенсія — близько 50 євро.<br><br>Може, саме тому ми такі бідні: мізерні пенсії й зарплати і не вистачає на гідне забезпечення військових?<br><br>Самі <a href="https://www.youtube.com/live/mFvqrgPLN-U" target="_blank" rel="noopener noreferrer">подивіться</a> і зробіть висновки.<br><br>У народі ставлення до СБУ вкрай суперечливе.<br>З одного боку, топ-генерали СБУ фігурують у справах НАБУ і підозрюються у державній зраді:',
+      commentEn:
+        'Ukraine is at war. Hard times, and every kopiyka counts. Taxpayers need to know how much the luxurious life of top SBU officials costs them — including the upkeep of this particular civil servant, SBU general Duka. For him a million is a trifle, “just some money.” But in Ukraine the minimum pension is about 50 euros.<br><br>Maybe that is why we are so poor: meagre pensions and salaries, and not enough for decent support of the military.<br><br><a href="https://www.youtube.com/live/mFvqrgPLN-U" target="_blank" rel="noopener noreferrer">Watch it yourself</a> and draw your own conclusions.<br><br>Public attitudes toward the SBU are deeply contradictory.<br>On the one hand, top SBU generals appear in NABU cases and are suspected of high treason:',
+      commentAfterUk:
+        'І на противагу цьому — бойові підрозділи СБУ є прикладом майстерності, мужності, честі і вірності народу України!',
+      commentAfterEn:
+        'And in contrast — the SBU’s combat units are an example of skill, courage, honor and loyalty to the people of Ukraine!'
     }
   ];
+
+  nextSlide(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const slides = this.active?.slides;
+    if (!slides?.length) return;
+    this.slideIndex = (this.slideIndex + 1) % slides.length;
+  }
+
+  prevSlide(event: Event) {
+    event.preventDefault();
+    event.stopPropagation();
+    const slides = this.active?.slides;
+    if (!slides?.length) return;
+    this.slideIndex = (this.slideIndex - 1 + slides.length) % slides.length;
+  }
 
   get title() {
     return this.currentLang === 'uk' ? 'Інфопростір' : 'Infospace';
@@ -355,6 +403,7 @@ export class InfospaceComponent implements OnDestroy {
 
   private setActive(id: string) {
     this.activeId = id;
+    this.slideIndex = 0;
     this.resetHideTimer();
   }
 

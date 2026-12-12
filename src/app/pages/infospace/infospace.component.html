@@ -66,6 +66,19 @@
               </div>
             }
             <p class="preview-comment" [innerHTML]="currentLang === 'uk' ? active.commentUk : active.commentEn"></p>
+            @if (active.slides?.length) {
+              <div class="tip-carousel" (click)="$event.stopPropagation()">
+                <button type="button" class="car-nav prev" (click)="prevSlide($event)" aria-label="Prev">‹</button>
+                <div class="car-frame">
+                  <img [src]="active.slides![slideIndex]" alt="" />
+                  <span class="car-count">{{ slideIndex + 1 }}/{{ active.slides!.length }}</span>
+                </div>
+                <button type="button" class="car-nav next" (click)="nextSlide($event)" aria-label="Next">›</button>
+              </div>
+            }
+            @if (active.commentAfterUk || active.commentAfterEn) {
+              <p class="preview-comment after" [innerHTML]="currentLang === 'uk' ? (active.commentAfterUk || '') : (active.commentAfterEn || '')"></p>
+            }
             <a class="go-btn" [href]="active.link" target="_blank" rel="noopener noreferrer">
               {{ goLabel }}
             </a>
