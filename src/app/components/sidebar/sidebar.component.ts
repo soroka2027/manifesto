@@ -28,55 +28,28 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
       <div class="brand-block">
         <div class="logo-wrap">
+          <button
+            type="button"
+            class="ornament-btn"
+            [class.open]="cardOpen"
+            (click)="toggleCard($event)"
+            [attr.aria-expanded]="cardOpen"
+            [attr.aria-label]="lang === 'uk' ? 'Відкрити поштівку-оберіг' : 'Open the protective postcard'">
+            <span class="ornament-string" aria-hidden="true"></span>
+            <img
+              src="assets/vytynanka.png"
+              alt=""
+              class="ornament-img"
+              title="Божий оберіг" />
+          </button>
+
           <div class="logo-circle">
             <img src="assets/logo.png" alt="SOROKA" class="logo-img" />
           </div>
           <span class="season-bell" title="Carol of the Bells / Щедрик" aria-hidden="true">🔔</span>
         </div>
 
-        <div class="xmas-block">
-          <p class="xmas-line">
-            <span>{{ lang === 'uk' ? 'З Різдвом' : 'Merry Christmas' }}</span>
-            <button
-              type="button"
-              class="ornament-btn"
-              [class.open]="cardOpen"
-              (click)="toggleCard($event)"
-              [attr.aria-expanded]="cardOpen"
-              [attr.aria-label]="lang === 'uk' ? 'Відкрити поштівку-оберіг' : 'Open the protective postcard'">
-              <span class="ornament-string" aria-hidden="true"></span>
-              <img
-                src="assets/vytynanka.png"
-                alt=""
-                class="ornament-img"
-                title="Божий оберіг / personal vytynanka" />
-            </button>
-          </p>
-
-          @if (cardOpen) {
-            <div class="postcard-panel" role="dialog" [attr.aria-label]="lang === 'uk' ? 'Моя поштівка' : 'My postcard'">
-              <button
-                type="button"
-                class="postcard-close"
-                (click)="closeCard($event)"
-                [attr.aria-label]="lang === 'uk' ? 'Закрити' : 'Close'">
-                ×
-              </button>
-              <img
-                src="assets/poshtivka-card.jpg"
-                class="postcard-img"
-                [attr.alt]="lang === 'uk' ? 'Поштівка для Українського Воїна' : 'Postcard for a Ukrainian warrior'" />
-              <a
-                class="poshtivka-btn"
-                href="https://poshtivka.com/"
-                target="_blank"
-                rel="noopener noreferrer"
-                (click)="$event.stopPropagation()">
-                {{ lang === 'uk' ? 'Написати листівку' : 'Write a postcard' }}
-              </a>
-            </div>
-          }
-        </div>
+        <p class="xmas-line">{{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}</p>
       </div>
 
       <nav class="desktop-menu">
@@ -91,6 +64,35 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
         }
       </nav>
     </aside>
+
+    @if (cardOpen) {
+      <div class="postcard-overlay" (click)="closeCard()" role="presentation">
+        <div
+          class="postcard-panel"
+          role="dialog"
+          [attr.aria-label]="lang === 'uk' ? 'Моя поштівка' : 'My postcard'"
+          (click)="$event.stopPropagation()">
+          <button
+            type="button"
+            class="postcard-close"
+            (click)="closeCard($event)"
+            [attr.aria-label]="lang === 'uk' ? 'Закрити' : 'Close'">
+            ×
+          </button>
+          <img
+            src="assets/poshtivka-card.jpg"
+            class="postcard-img"
+            [attr.alt]="lang === 'uk' ? 'Поштівка для Українського Воїна' : 'Postcard for a Ukrainian warrior'" />
+          <a
+            class="poshtivka-btn"
+            href="https://poshtivka.com/"
+            target="_blank"
+            rel="noopener noreferrer">
+            {{ lang === 'uk' ? 'Написати листівку' : 'Write a postcard' }}
+          </a>
+        </div>
+      </div>
+    }
   `,
   styleUrls: ['./sidebar.component.scss']
 })
