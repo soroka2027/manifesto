@@ -145,14 +145,12 @@
     width: 36px;
     height: auto;
     display: block;
-    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
-    animation: bird-flight 4.5s ease-in-out infinite;
+    /* head toward the bell near logo */
+    transform: rotate(48deg);
     transform-origin: center center;
-  }
-
-  &:hover img,
-  &.open img {
-    animation-play-state: paused;
+    filter: none;
+    box-shadow: none;
+    animation: none;
   }
 }
 
