@@ -54,7 +54,7 @@
   margin-bottom: 1.6rem;
 }
 
-/* Fixed stage: logo is the only flow element → always centered */
+/* Logo only — strictly centered */
 .logo-stage {
   position: relative;
   width: 80px;
@@ -94,32 +94,81 @@
   pointer-events: none;
 }
 
-/* Vytynanka: left of logo (blue mark), in flight — does not affect logo center */
-.ornament-btn {
+@keyframes soft-swing {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* Greeting row: text centered; bird & snowman at mark positions, absolute */
+.xmas-row {
+  position: relative;
+  width: 100%;
+  margin-top: 0.75rem;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.xmas-line {
+  margin: 0;
+  text-align: center;
+  font-family: 'Marck Script', 'Skoropys17', cursive;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
+  position: relative;
+  z-index: 1;
+}
+
+/* Blue mark — left of greeting */
+.xmas-bird {
   position: absolute;
-  left: -52px;
-  top: -8px;
+  left: 8%;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 2;
   border: none;
   background: transparent;
   padding: 0;
   cursor: pointer;
   line-height: 0;
+
+  img {
+    width: 36px;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+    animation: bird-flight 4.5s ease-in-out infinite;
+    transform-origin: center center;
+  }
+
+  &:hover img,
+  &.open img {
+    animation-play-state: paused;
+  }
 }
 
-.ornament-img {
-  width: 40px;
+/* Yellow mark — right of greeting */
+.xmas-snowman {
+  position: absolute;
+  right: 8%;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 34px;
   height: auto;
-  display: block;
-  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
-  animation: bird-flight 4.5s ease-in-out infinite;
-  transform-origin: center center;
-}
-
-.ornament-btn:hover .ornament-img,
-.ornament-btn.open .ornament-img {
-  animation-play-state: paused;
-  filter: drop-shadow(0 3px 6px rgba(60, 188, 231, 0.35));
+  pointer-events: none;
+  animation: snowman-dance 2.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
 @keyframes bird-flight {
@@ -138,50 +187,14 @@
   }
 }
 
-@keyframes soft-swing {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(7deg);
-  }
-}
-
-/* Snowman: right side (yellow mark) */
-.snowman {
-  position: absolute;
-  right: -48px;
-  bottom: -6px;
-  z-index: 2;
-  width: 38px;
-  height: auto;
-  pointer-events: none;
-  animation: snowman-dance 2.8s ease-in-out infinite;
-  transform-origin: bottom center;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
-}
-
 @keyframes snowman-dance {
   0%,
   100% {
-    transform: rotate(-4deg) translateY(0);
+    transform: translateY(-50%) rotate(-4deg);
   }
   50% {
-    transform: rotate(5deg) translateY(-3px);
+    transform: translateY(calc(-50% - 3px)) rotate(5deg);
   }
-}
-
-.xmas-line {
-  margin: 0.75rem 0 0;
-  width: 100%;
-  text-align: center;
-  font-family: 'Marck Script', 'Skoropys17', cursive;
-  font-size: 26px;
-  font-weight: 400;
-  line-height: 1.15;
-  color: #1a1a1a;
-  letter-spacing: 0.02em;
 }
 
 .desktop-menu {
@@ -364,19 +377,8 @@
     height: 64px;
   }
 
-  .ornament-btn {
-    left: -44px;
-    top: -6px;
-  }
 
-  .ornament-img {
-    width: 34px;
-  }
 
-  .snowman {
-    right: -42px;
-    width: 32px;
-  }
 
   .xmas-line {
     font-size: 22px;
@@ -406,18 +408,8 @@
     height: 56px;
   }
 
-  .ornament-btn {
-    left: -40px;
-  }
 
-  .ornament-img {
-    width: 30px;
-  }
 
-  .snowman {
-    right: -38px;
-    width: 28px;
-  }
 
   .xmas-line {
     font-size: 20px;
@@ -425,5 +417,33 @@
 
   .mobile-nav-link {
     font-size: 12px;
+  }
+}
+
+@media (max-width: 960px) {
+  .xmas-bird {
+    left: 6%;
+    img { width: 30px; }
+  }
+  .xmas-snowman {
+    right: 6%;
+    width: 28px;
+  }
+  .xmas-line {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .xmas-bird {
+    left: 2%;
+    img { width: 26px; }
+  }
+  .xmas-snowman {
+    right: 2%;
+    width: 24px;
+  }
+  .xmas-line {
+    font-size: 20px;
   }
 }
