@@ -47,7 +47,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
           <p class="xmas-line">{{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}</p>
 
-          <img src="assets/snowman.png" class="xmas-snowman" alt="" aria-hidden="true" />
         </div>
       </div>
 
