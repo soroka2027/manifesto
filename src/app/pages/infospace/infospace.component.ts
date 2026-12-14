@@ -51,7 +51,7 @@ export class InfospaceComponent implements OnDestroy {
       id: 'united24',
       nameUk: 'UNITED24',
       nameEn: 'UNITED24',
-      link: 'https://u24app.gov.ua/s/nxIQO0M3fF',
+      link: 'https://u24app.gov.ua/s/6LNck_u2MM',
       iconImg: 'assets/sources/12-u24.jpg',
       iconText: 'U24',
       iconBg: '#0057b7',

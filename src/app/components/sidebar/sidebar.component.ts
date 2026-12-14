@@ -27,7 +27,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
       </div>
 
       <div class="brand-block">
-        <div class="logo-wrap">
+        <div class="logo-stage">
+          <!-- decorations float above layout; logo stays centered -->
           <button
             type="button"
             class="ornament-btn"
@@ -35,18 +36,20 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             (click)="toggleCard($event)"
             [attr.aria-expanded]="cardOpen"
             [attr.aria-label]="lang === 'uk' ? 'Відкрити поштівку-оберіг' : 'Open the protective postcard'">
-            <span class="ornament-string" aria-hidden="true"></span>
-            <img
-              src="assets/vytynanka.png"
-              alt=""
-              class="ornament-img"
-              title="Божий оберіг" />
+            <img src="assets/vytynanka.png" alt="" class="ornament-img" />
           </button>
 
           <div class="logo-circle">
             <img src="assets/logo.png" alt="SOROKA" class="logo-img" />
           </div>
+
           <span class="season-bell" title="Carol of the Bells / Щедрик" aria-hidden="true">🔔</span>
+
+          <img
+            src="assets/snowman.png"
+            class="snowman"
+            alt=""
+            aria-hidden="true" />
         </div>
 
         <p class="xmas-line">{{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}</p>

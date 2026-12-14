@@ -54,12 +54,12 @@
   margin-bottom: 1.6rem;
 }
 
-.logo-wrap {
+/* Fixed stage: logo is the only flow element → always centered */
+.logo-stage {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35rem;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto;
 }
 
 .logo-circle {
@@ -72,6 +72,8 @@
   align-items: center;
   justify-content: center;
   background: #fff;
+  position: relative;
+  z-index: 1;
 
   .logo-img {
     width: 78%;
@@ -82,12 +84,58 @@
 
 .season-bell {
   position: absolute;
-  top: -4px;
-  right: -10px;
+  top: -6px;
+  right: -14px;
+  z-index: 2;
   font-size: 16px;
-  opacity: 0.9;
+  opacity: 0.95;
   animation: soft-swing 3.2s ease-in-out infinite;
   transform-origin: top center;
+  pointer-events: none;
+}
+
+/* Vytynanka: left of logo (blue mark), in flight — does not affect logo center */
+.ornament-btn {
+  position: absolute;
+  left: -52px;
+  top: -8px;
+  z-index: 2;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.ornament-img {
+  width: 40px;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
+  animation: bird-flight 4.5s ease-in-out infinite;
+  transform-origin: center center;
+}
+
+.ornament-btn:hover .ornament-img,
+.ornament-btn.open .ornament-img {
+  animation-play-state: paused;
+  filter: drop-shadow(0 3px 6px rgba(60, 188, 231, 0.35));
+}
+
+@keyframes bird-flight {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(-4deg);
+  }
+  25% {
+    transform: translate(3px, -5px) rotate(3deg);
+  }
+  50% {
+    transform: translate(1px, -2px) rotate(-2deg);
+  }
+  75% {
+    transform: translate(-2px, -6px) rotate(4deg);
+  }
 }
 
 @keyframes soft-swing {
@@ -100,46 +148,40 @@
   }
 }
 
-.ornament-btn {
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  line-height: 0;
-  flex-shrink: 0;
-}
-
-.ornament-string {
-  width: 1px;
-  height: 12px;
-  background: linear-gradient(to bottom, #c8c8c8, #9a9a9a);
-  display: block;
-  margin-bottom: 1px;
-}
-
-.ornament-img {
-  width: 36px;
+/* Snowman: right side (yellow mark) */
+.snowman {
+  position: absolute;
+  right: -48px;
+  bottom: -6px;
+  z-index: 2;
+  width: 38px;
   height: auto;
-  display: block;
-  transform-origin: top center;
-  animation: soft-swing 3.2s ease-in-out infinite;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.1));
+  pointer-events: none;
+  animation: snowman-dance 2.8s ease-in-out infinite;
+  transform-origin: bottom center;
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
 }
 
-.ornament-btn:hover .ornament-img,
-.ornament-btn.open .ornament-img {
-  animation-play-state: paused;
+@keyframes snowman-dance {
+  0%,
+  100% {
+    transform: rotate(-4deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-3px);
+  }
 }
 
 .xmas-line {
-  margin: 0.7rem 0 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: #333;
-  letter-spacing: 0.04em;
+  margin: 0.75rem 0 0;
+  width: 100%;
+  text-align: center;
+  font-family: 'Marck Script', 'Skoropys17', cursive;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: #1a1a1a;
+  letter-spacing: 0.02em;
 }
 
 .desktop-menu {
@@ -167,7 +209,6 @@
   }
 }
 
-/* Overlay postcard — does not shift layout */
 .postcard-overlay {
   position: fixed;
   inset: 0;
@@ -253,7 +294,7 @@
   border: 1.5px solid #3CBCE7;
   background: #fff;
   color: #3CBCE7;
-  font-family: inherit;
+  font-family: 'Montserrat', sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -313,13 +354,32 @@
     margin-bottom: 0.6rem;
   }
 
+  .logo-stage {
+    width: 64px;
+    height: 64px;
+  }
+
   .logo-circle {
     width: 64px;
     height: 64px;
   }
 
+  .ornament-btn {
+    left: -44px;
+    top: -6px;
+  }
+
   .ornament-img {
-    width: 30px;
+    width: 34px;
+  }
+
+  .snowman {
+    right: -42px;
+    width: 32px;
+  }
+
+  .xmas-line {
+    font-size: 22px;
   }
 
   .desktop-menu {
@@ -328,7 +388,6 @@
 
   .postcard-overlay {
     padding-top: 5.5rem;
-    align-items: flex-start;
   }
 }
 
@@ -336,17 +395,35 @@
   .sidebar {
     padding: 0.85rem 0.9rem 1rem;
   }
+
+  .logo-stage {
+    width: 56px;
+    height: 56px;
+  }
+
   .logo-circle {
     width: 56px;
     height: 56px;
   }
-  .ornament-img {
-    width: 26px;
+
+  .ornament-btn {
+    left: -40px;
   }
+
+  .ornament-img {
+    width: 30px;
+  }
+
+  .snowman {
+    right: -38px;
+    width: 28px;
+  }
+
+  .xmas-line {
+    font-size: 20px;
+  }
+
   .mobile-nav-link {
     font-size: 12px;
-  }
-  .postcard-panel {
-    width: min(320px, 100%);
   }
 }
