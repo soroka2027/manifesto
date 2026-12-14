@@ -54,7 +54,6 @@
   margin-bottom: 1.6rem;
 }
 
-/* Logo only — strictly centered */
 .logo-stage {
   position: relative;
   width: 80px;
@@ -104,11 +103,75 @@
   }
 }
 
-/* Greeting row: text centered; bird & snowman at mark positions, absolute */
+.deco-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.deco-bird img,
+.deco-snowman {
+  display: block;
+  width: 40px;
+  height: auto;
+  filter: none;
+  box-shadow: none;
+  animation: none;
+}
+
+/* Desktop ornaments beside logo */
+.deco-desktop.deco-bird {
+  position: absolute;
+  left: -56px;
+  top: 4px;
+  z-index: 3;
+
+  img {
+    transform: rotate(52deg);
+    transform-origin: center center;
+  }
+}
+
+.deco-desktop.deco-snowman {
+  position: absolute;
+  right: -56px;
+  top: 8px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.bird-hover-tip {
+  position: absolute;
+  left: -200px;
+  top: 52px;
+  z-index: 20;
+  width: 168px;
+  padding: 0.4rem;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+}
+
+.bird-hover-img {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  margin-bottom: 0.4rem;
+}
+
+.tip-btn {
+  min-height: 34px !important;
+  font-size: 12px !important;
+}
+
+/* Greeting: more space under logo on desktop */
 .xmas-row {
   position: relative;
   width: 100%;
-  margin-top: 0.75rem;
+  margin-top: 1.5rem;
   min-height: 2rem;
   display: flex;
   align-items: center;
@@ -128,71 +191,9 @@
   z-index: 1;
 }
 
-/* Blue mark — left of greeting */
-.xmas-bird {
-  position: absolute;
-  left: 8%;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  border: none;
-  background: transparent;
-  padding: 0;
-  cursor: pointer;
-  line-height: 0;
-
-  img {
-    width: 36px;
-    height: auto;
-    display: block;
-    /* head toward the bell near logo */
-    transform: rotate(48deg);
-    transform-origin: center center;
-    filter: none;
-    box-shadow: none;
-    animation: none;
-  }
-}
-
-/* Yellow mark — right of greeting */
-.xmas-snowman {
-  position: absolute;
-  right: 8%;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 2;
-  width: 34px;
-  height: auto;
-  pointer-events: none;
-  animation: snowman-dance 2.8s ease-in-out infinite;
-  transform-origin: bottom center;
-  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.08));
-}
-
-@keyframes bird-flight {
-  0%,
-  100% {
-    transform: translate(0, 0) rotate(-4deg);
-  }
-  25% {
-    transform: translate(3px, -5px) rotate(3deg);
-  }
-  50% {
-    transform: translate(1px, -2px) rotate(-2deg);
-  }
-  75% {
-    transform: translate(-2px, -6px) rotate(4deg);
-  }
-}
-
-@keyframes snowman-dance {
-  0%,
-  100% {
-    transform: translateY(-50%) rotate(-4deg);
-  }
-  50% {
-    transform: translateY(calc(-50% - 3px)) rotate(5deg);
-  }
+/* Mobile ornaments in greeting row — hidden on desktop */
+.deco-mobile {
+  display: none;
 }
 
 .desktop-menu {
@@ -230,16 +231,6 @@
   justify-content: center;
   padding: 4.5rem 1rem 2rem;
   box-sizing: border-box;
-  animation: fadeOverlay 0.2s ease;
-}
-
-@keyframes fadeOverlay {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
 }
 
 .postcard-panel {
@@ -250,18 +241,6 @@
   border: 1px solid #eee;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
   position: relative;
-  animation: cardIn 0.28s ease;
-}
-
-@keyframes cardIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px) scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
 }
 
 .postcard-close {
@@ -375,8 +354,47 @@
     height: 64px;
   }
 
+  /* Hide desktop-side ornaments on mobile */
+  .deco-desktop {
+    display: none !important;
+  }
 
+  .bird-hover-tip {
+    display: none !important;
+  }
 
+  /* Show mobile ornaments beside greeting */
+  .deco-mobile {
+    display: block;
+  }
+
+  .xmas-row {
+    margin-top: 0.7rem;
+    min-height: 40px;
+  }
+
+  .deco-mobile.deco-bird {
+    position: absolute;
+    left: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+
+    img {
+      width: 32px;
+      transform: rotate(48deg);
+    }
+  }
+
+  .deco-mobile.deco-snowman {
+    position: absolute;
+    right: 6%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 32px;
+    z-index: 2;
+    pointer-events: none;
+  }
 
   .xmas-line {
     font-size: 22px;
@@ -406,8 +424,17 @@
     height: 56px;
   }
 
+  .deco-mobile.deco-bird {
+    left: 3%;
+    img {
+      width: 28px;
+    }
+  }
 
-
+  .deco-mobile.deco-snowman {
+    right: 3%;
+    width: 28px;
+  }
 
   .xmas-line {
     font-size: 20px;
@@ -415,33 +442,5 @@
 
   .mobile-nav-link {
     font-size: 12px;
-  }
-}
-
-@media (max-width: 960px) {
-  .xmas-bird {
-    left: 6%;
-    img { width: 30px; }
-  }
-  .xmas-snowman {
-    right: 6%;
-    width: 28px;
-  }
-  .xmas-line {
-    font-size: 22px;
-  }
-}
-
-@media (max-width: 480px) {
-  .xmas-bird {
-    left: 2%;
-    img { width: 26px; }
-  }
-  .xmas-snowman {
-    right: 2%;
-    width: 24px;
-  }
-  .xmas-line {
-    font-size: 20px;
   }
 }

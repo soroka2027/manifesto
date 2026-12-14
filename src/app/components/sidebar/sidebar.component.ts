@@ -28,16 +28,50 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
       <div class="brand-block">
         <div class="logo-stage">
+          <!-- Desktop: ornaments beside logo (absolute, no layout shift) -->
+          <button
+            type="button"
+            class="deco-btn deco-bird deco-desktop"
+            [class.open]="cardOpen"
+            (click)="toggleCard($event)"
+            (mouseenter)="onBirdEnter()"
+            (mouseleave)="onBirdLeave()"
+            [attr.aria-expanded]="cardOpen"
+            [attr.aria-label]="lang === 'uk' ? 'Відкрити поштівку-оберіг' : 'Open the protective postcard'">
+            <img src="assets/vytynanka.png" alt="" />
+          </button>
+
           <div class="logo-circle">
             <img src="assets/logo.png" alt="SOROKA" class="logo-img" />
           </div>
+
           <span class="season-bell" title="Carol of the Bells / Щедрик" aria-hidden="true">🔔</span>
+
+          <img src="assets/snowman.png" class="deco-snowman deco-desktop" alt="" aria-hidden="true" />
+
+          @if (hoverTip && !cardOpen) {
+            <div class="bird-hover-tip deco-desktop" (mouseenter)="onTipEnter()" (mouseleave)="onBirdLeave()">
+              <img
+                src="assets/poshtivka-card.jpg"
+                class="bird-hover-img"
+                [attr.alt]="lang === 'uk' ? 'Поштівка' : 'Postcard'" />
+              <a
+                class="poshtivka-btn tip-btn"
+                href="https://poshtivka.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                (click)="$event.stopPropagation()">
+                {{ lang === 'uk' ? 'Написати листівку' : 'Write a postcard' }}
+              </a>
+            </div>
+          }
         </div>
 
         <div class="xmas-row">
+          <!-- Mobile: ornaments beside greeting -->
           <button
             type="button"
-            class="xmas-bird"
+            class="deco-btn deco-bird deco-mobile"
             [class.open]="cardOpen"
             (click)="toggleCard($event)"
             [attr.aria-expanded]="cardOpen"
@@ -47,6 +81,7 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
           <p class="xmas-line">{{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}</p>
 
+          <img src="assets/snowman.png" class="deco-snowman deco-mobile" alt="" aria-hidden="true" />
         </div>
       </div>
 
@@ -99,6 +134,8 @@ export class SidebarComponent {
   @Output() langChange = new EventEmitter<'uk' | 'en'>();
 
   cardOpen = false;
+  hoverTip = false;
+  private tipTimer: ReturnType<typeof setTimeout> | null = null;
 
   menuItems = [
     { path: '/', labelUk: 'Головна', labelEn: 'Home', exact: true },
@@ -112,6 +149,7 @@ export class SidebarComponent {
 
   toggleCard(event: Event) {
     event.stopPropagation();
+    this.hoverTip = false;
     this.cardOpen = !this.cardOpen;
   }
 
@@ -120,8 +158,27 @@ export class SidebarComponent {
     this.cardOpen = false;
   }
 
+  onBirdEnter() {
+    if (this.cardOpen) return;
+    if (this.tipTimer) clearTimeout(this.tipTimer);
+    this.hoverTip = true;
+  }
+
+  onTipEnter() {
+    if (this.tipTimer) clearTimeout(this.tipTimer);
+    this.hoverTip = true;
+  }
+
+  onBirdLeave() {
+    if (this.tipTimer) clearTimeout(this.tipTimer);
+    this.tipTimer = setTimeout(() => {
+      this.hoverTip = false;
+    }, 180);
+  }
+
   @HostListener('document:keydown.escape')
   onEsc() {
     this.cardOpen = false;
+    this.hoverTip = false;
   }
 }
