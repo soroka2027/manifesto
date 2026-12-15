@@ -28,7 +28,14 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 
       <div class="brand-block">
         <div class="logo-stage">
-          <!-- Desktop: ornaments beside logo (absolute, no layout shift) -->
+          <div class="logo-circle">
+            <img src="assets/logo.png" alt="SOROKA" class="logo-img" />
+          </div>
+          <span class="season-bell" title="Carol of the Bells / Щедрик" aria-hidden="true">🔔</span>
+        </div>
+
+        <div class="xmas-row">
+          <!-- Desktop: far left, same line as greeting (overlay) -->
           <button
             type="button"
             class="deco-btn deco-bird deco-desktop"
@@ -40,14 +47,6 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             [attr.aria-label]="lang === 'uk' ? 'Відкрити поштівку-оберіг' : 'Open the protective postcard'">
             <img src="assets/vytynanka.png" alt="" />
           </button>
-
-          <div class="logo-circle">
-            <img src="assets/logo.png" alt="SOROKA" class="logo-img" />
-          </div>
-
-          <span class="season-bell" title="Carol of the Bells / Щедрик" aria-hidden="true">🔔</span>
-
-          <img src="assets/snowman.png" class="deco-snowman deco-desktop" alt="" aria-hidden="true" />
 
           @if (hoverTip && !cardOpen) {
             <div class="bird-hover-tip deco-desktop" (mouseenter)="onTipEnter()" (mouseleave)="onBirdLeave()">
@@ -65,10 +64,8 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               </a>
             </div>
           }
-        </div>
 
-        <div class="xmas-row">
-          <!-- Mobile: ornaments beside greeting -->
+          <!-- Mobile bird -->
           <button
             type="button"
             class="deco-btn deco-bird deco-mobile"
@@ -79,7 +76,11 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
             <img src="assets/vytynanka.png" alt="" />
           </button>
 
-          <p class="xmas-line">{{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}</p>
+          <p class="xmas-line">
+            {{ lang === 'uk' ? 'З Різдвом!' : 'Merry Christmas!' }}
+            <!-- Desktop snowman right after ! -->
+            <img src="assets/snowman.png" class="deco-snowman deco-desktop" alt="" aria-hidden="true" />
+          </p>
 
           <img src="assets/snowman.png" class="deco-snowman deco-mobile" alt="" aria-hidden="true" />
         </div>

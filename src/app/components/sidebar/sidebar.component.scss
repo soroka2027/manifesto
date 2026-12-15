@@ -121,14 +121,16 @@
   animation: none;
 }
 
-/* Desktop ornaments beside logo */
+/* Desktop: same line as greeting; overlay so text stays centered */
 .deco-desktop.deco-bird {
   position: absolute;
-  left: -56px;
-  top: 4px;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   z-index: 3;
 
   img {
+    width: 36px;
     transform: rotate(52deg);
     transform-origin: center center;
   }
@@ -136,16 +138,19 @@
 
 .deco-desktop.deco-snowman {
   position: absolute;
-  right: -56px;
-  top: 8px;
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-left: 8px;
+  width: 32px;
   z-index: 2;
   pointer-events: none;
 }
 
 .bird-hover-tip {
   position: absolute;
-  left: -200px;
-  top: 52px;
+  left: 0;
+  top: calc(100% + 6px);
   z-index: 20;
   width: 168px;
   padding: 0.4rem;
@@ -189,6 +194,7 @@
   letter-spacing: 0.02em;
   position: relative;
   z-index: 1;
+  display: inline-block;
 }
 
 /* Mobile ornaments in greeting row — hidden on desktop */
