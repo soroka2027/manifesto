@@ -258,12 +258,14 @@ export class InfospaceComponent implements OnDestroy {
       link: 'https://youtube.com/@radionvua',
       iconImg: 'assets/sources/11-radionv.jpg',
       iconText: 'NV',
-      iconBg: '#e63946',
+      iconBg: '#e30613',
       iconColor: '#ffffff',
-      cardTitleUk: 'Radio NV',
-      cardTitleEn: 'Radio NV',
-      commentUk: 'YouTube-канал Radio NV.',
-      commentEn: 'Radio NV YouTube channel.'
+      cardTitleUk: 'YouTube-канал Radio NV',
+      cardTitleEn: 'YouTube channel Radio NV',
+      commentUk:
+        '<a href="https://youtu.be/f1MB_e9p7Vs" target="_blank" rel="noopener noreferrer">Випуск</a> від 28 листопада 2026 року<br><strong>ВІЙСЬКОВІ ВИМАГАЮТЬ НЕГАЙНОЇ ВІДСТАВКИ ПРИЗНАЧЕНЦЯ ЗЕЛЕНСЬКОГО</strong><br><br>Олексію, ДЯКУЄМО ВАМ ЗА ЗАХИСТ! Дякуємо, Власто! Надзвичайно важливий етер для усіх нас! Уважно стежимо за розвитком подій.<br><br><img src="assets/sources/11-radionv-preview1.jpg" alt="" style="width:100%;border-radius:8px;display:block;" /><br><hr style="border:none;border-top:1px solid #ddd;margin:0.75rem 0;" /><br><a href="https://youtu.be/TkvBZHY92-8" target="_blank" rel="noopener noreferrer">Випуск</a> від 14 грудня 2026 року<br><strong>СХЕМИ ПОВЕРНУЛИСЯ</strong><br><br>Михайло Ткач і Роман Романюк, журналісти-розслідувачі «Української правди», у програмі «Урядовий квартал» на Radio NV — про справу Галущенка та збільшення застави до 170 мільйонів, корупцію на енергетичному ринку, атаки на НАБУ і САП, реформу ДБР та конкурси на керівні держпосади як інструмент збереження системного впливу.<br>І це все відбувається в момент, коли Україна бореться за своє існування.<br><br>Дякуємо вам, Михайле і Романе!<br>Ваша журналістська робота зараз надзвичайно потрібна і на часі!<br><br><img src="assets/sources/11-radionv-preview2.jpg" alt="" style="width:100%;border-radius:8px;display:block;" />',
+      commentEn:
+        '<a href="https://youtu.be/f1MB_e9p7Vs" target="_blank" rel="noopener noreferrer">Episode</a> of 28 November 2026<br><strong>SERVICE MEMBERS DEMAND THE IMMEDIATE RESIGNATION OF ZELENSKYY’S APPOINTEE</strong><br><br>Oleksii, THANK YOU FOR THE DEFENSE! Thank you, Vlast! An extremely important broadcast for all of us. We are watching developments closely.<br><br><img src="assets/sources/11-radionv-preview1.jpg" alt="" style="width:100%;border-radius:8px;display:block;" /><br><hr style="border:none;border-top:1px solid #ddd;margin:0.75rem 0;" /><br><a href="https://youtu.be/TkvBZHY92-8" target="_blank" rel="noopener noreferrer">Episode</a> of 14 December 2026<br><strong>THE SCHEMES ARE BACK</strong><br><br>Mykhailo Tkach and Roman Romaniuk, investigative journalists of Ukrainska Pravda, on Radio NV’s “Uriadovyi kvartal” — on the Halushchenko case and the bail raised to 170 million, corruption in the energy market, attacks on NABU and SAPO, DBR reform, and competitions for top state posts as a tool to preserve systemic influence.<br>And all of this while Ukraine is fighting for its existence.<br><br>Thank you, Mykhailo and Roman!<br>Your journalism is urgently needed right now.<br><br><img src="assets/sources/11-radionv-preview2.jpg" alt="" style="width:100%;border-radius:8px;display:block;" />'
     },
     {
       id: 'tytanovi',
