@@ -6,7 +6,6 @@ interface ManifestStep {
   id: number;
   titleUk: string;
   titleEn: string;
-  /** HTML-safe paragraphs (bold via <strong>) */
   bodyUk: string[];
   bodyEn: string[];
 }
@@ -20,14 +19,8 @@ interface ManifestStep {
 })
 export class ManifestComponent {
   currentLang: 'uk' | 'en' = 'uk';
-
-  /** Which step sheet is open (1–5), or null */
   openStep: number | null = null;
-
-  /** Steps the user has opened at least once */
   completed = new Set<number>();
-
-  /** Full final text view */
   finalOpen = false;
 
   steps: ManifestStep[] = [
@@ -36,22 +29,24 @@ export class ManifestComponent {
       titleUk: 'Аполітичність',
       titleEn: 'Apoliticalness',
       bodyUk: [
-        'Я довго жила з однією ясною думкою. Її сформулював британський соціолог Ентоні Гіденс:',
-        '«Соціологія — дисципліна з украй неоднозначною репутацією. Ті, хто її вивчає, скоріше помруть від нудьги, ніж покинуть геть усе і дертимуться на барикади.»',
-        'Для мене ця фраза стала не просто цитатою. Вона висловила те, до чого приходять багато хто з тих, хто серйозно вивчає суспільство.',
-        'Барикади не змінюють суті існування суспільства як організації: правлячі і підлеглі. Вони лише замінюють Акторів. У більшості випадків навіть не торкаються справжніх владних сімей і мереж, які залишаються в сутінках.',
-        'Ця думка захищала мене від наївного ентузіазму. Вона дозволяла дивитися на політичні цикли без ілюзій. Вона була чесною.',
-        'І саме тому вона стала основою моєї аполітичності. Я вважала: якщо глибинна гра майже не змінюється, то немає сенсу витрачати життя на чергову зміну декорацій. Краще розуміти, ніж бігти. Краще бачити механізм, ніж кричати на площі.',
-        'Ця позиція довго працювала. Вона давала внутрішню свободу і захист від розчарувань. Аж поки не стала смертельно небезпечною. Бо є моменти, коли навіть істинне розуміння структури перетворюється на виправдання мовчання. І мовчання в такі моменти має свою ціну. Дуже конкретну. Людське життя.'
+        'Сьогодні майже не лишилося людей, які вірять, що чиновники про них піклуються. «Крадуть», «наживаються на війні», «довіри нуль» — це вже спільна мова. Але поруч із цим болем живе інша біда: багато хто досі не розуміє, що таке справжня демократія.',
+        'У нашій голові «влада» часто звучить як бруд. Хотіти влади — нібито означає продати совість. Тому чесна людина обирає зручне: «краще я житиму скромно, але залишуся порядною». Податки сплачуємо як десятину: віддав і забув.',
+        'Але між демократією і аполітичністю є смертельний конфлікт.',
+        'Демократія — це влада народу. Аполітичність — добровільна відмова народу від своєї влади.',
+        'Коли людина каже «я поза політикою, бо не хочу бруднитися», вона викидає ключ від власного дому. Бюджет і влада не терплять порожнечі. Щойно порядні люди відвертаються від контролю, до каси стають ті, у кого немає гальм. Так народжується безкарна топ-корупція. А слабка зсередини держава завжди стає мішенню для зовнішнього агресора.',
+        'Еліти ніде не дарували чесність добровільно. Їх змушували знизу: у Південній Кореї мирний тиск суспільства зламав кланову систему; у Польщі «Солідарність» перестала грати за правилами брехливої системи; в Італії («Чисті руки») громадяни й журналісти підтримували слідчих, доки монополія хабарників не тріснула.',
+        'Нам не буде легко. Але навколо вже є ті, хто не змирився: воїни, волонтери, медики, журналісти, антикорупційні інституції, небайдужі громадяни.',
+        'Хотіти влади в демократії — не означає хотіти красти. Це означає сказати: «Я плачу податки. Це мої гроші і моя земля. Я контролюватиму кожного, хто ними розпоряджається».'
       ],
       bodyEn: [
-        'For a long time I lived with one clear idea. It was formulated by the British sociologist Anthony Giddens:',
-        '“Sociology is a discipline with an extremely ambiguous reputation. Those who study it are more likely to die of boredom than to abandon everything and rush to the barricades.”',
-        'For me this phrase was not just a quote. It expressed what many who seriously study society eventually arrive at.',
-        'Barricades do not change the essence of society as an organization: rulers and the ruled. They only replace the Actors. In most cases they do not even touch the real power families and networks that remain in the shadows.',
-        'This idea protected me from naïve enthusiasm. It let me watch political cycles without illusions. It was honest.',
-        'And that is why it became the foundation of my apolitical stance. I believed: if the deep game barely changes, there is no point spending a life on another change of scenery. Better to understand than to run. Better to see the mechanism than to shout in the square.',
-        'This position worked for a long time. It gave inner freedom and protection from disappointment — until it became lethally dangerous. There are moments when even a true understanding of structure turns into an excuse for silence. And silence in such moments has a price. A very concrete one. Human life.'
+        'Today almost no one believes officials care about them. “They steal,” “they profit from war,” “zero trust” is a shared language. Beside that pain lives another problem: many still do not understand real democracy.',
+        'In our minds “power” often sounds dirty. Wanting power seems to mean selling one’s conscience. So an honest person chooses comfort: better a modest life with integrity. Taxes are paid like a tithe — give and forget.',
+        'But between democracy and apoliticalness there is a deadly conflict.',
+        'Democracy is the power of the people. Apoliticalness is the people’s voluntary refusal of their power.',
+        'When someone says “I stay out of politics so I stay clean,” they throw away the key to their own house. Budgets and power do not tolerate a vacuum. When decent people turn away from oversight, those without brakes take the till. That is how top corruption becomes unpunished. And a state weakened from within always becomes a target for external aggression.',
+        'Elites never gift honesty. They are forced from below: South Korea, Poland’s Solidarity, Italy’s Clean Hands — citizens and journalists made accountability possible.',
+        'It will not be easy. But many already refuse to surrender: soldiers, volunteers, doctors, journalists, anti-corruption institutions, engaged citizens.',
+        'Wanting power in a democracy does not mean wanting to steal. It means saying: “I pay taxes. This is my money and my land. I will oversee those who manage them.”'
       ]
     },
     {
@@ -59,78 +54,143 @@ export class ManifestComponent {
       titleUk: 'Війна',
       titleEn: 'War',
       bodyUk: [
-        'Добігає кінця п’ятий рік війни, 1752 доба широкомасштабної збройної агресії російської федерації проти України.',
-        'Для мене, жительки східної України, — це життя між двома стінками, у підвалах, в укриттях, під цілодобовими обстрілами.',
-        'Це життя у постійному страху своєї смерті, бо більше страху смерті тих, кого любиш більше за себе і життя яких цінуєш більше за своє.',
-        'Це життя із постійним болем від втрат пересічних цивільних громадян — бабусь, дідусів, жінок, чоловіків, хлопчиків та дівчаток, бо сьогодні настала їхня черга бути вбитими.',
-        'Люди залишаються у цьому пеклі і гинуть, бо не мають змоги виїхати: бо десь у них немає житла, немає роботи, немає достатньо заощаджень на захмарну оренду, немає сил та здоров’я.'
+        'Добігає кінця п’ятий рік широкомасштабної агресії Росії проти України.',
+        'Для мене, жительки сходу, це життя між двома стінками: укриття, обстріли, страх за тих, кого любиш більше за себе. Люди лишаються і гинуть не лише через героїзм — часто через відсутність житла, роботи, грошей на оренду, сил виїхати.',
+        'Тим, хто дивиться на політику здалеку, вона може здаватися «грою». Для мільйонів українців вона стала питанням життя і смерті. Зовнішній агресор — головний винуватець цієї війни. Але ціну підвищила також внутрішня безвідповідальність тих, кому в 2019-му вручили майже всю повноту влади без належного контролю.',
+        'Ми заплатили за сліпу довіру надто дорого: непідготовленість і трагедія Півдня; мільйони зламаних доль біженців і переселенців; прірва між тими, хто тримає країну, і тими, хто наживається на біді; державний обов’язок, підмінений картинкою.',
+        'Нам роками обіцяють кінець війни «за тижні» чи «до кінця року». Порожні строки виснажують гірше за важкі новини. Гарантованої дати немає.',
+        'Тому питання інше: як жити і діяти без ілюзій. Не чекати миру «на тарілці». Не дозволяти корупціонерам уникати відповідальності. Дивитися в обличчя внутрішньому ворогу — топ-корупції — не замість зовнішнього, а щоб країна могла воювати і відновлюватися.'
       ],
       bodyEn: [
-        'The fifth year of the war is ending — day 1752 of russia’s full-scale armed aggression against Ukraine.',
-        'For me, a resident of eastern Ukraine, this is life between two walls, in basements, in shelters, under round-the-clock shelling.',
-        'It is life in constant fear of one’s own death — and even more fear for the death of those you love more than yourself and whose lives you value more than your own.',
-        'It is life with constant pain from the loss of ordinary civilians — grandmothers, grandfathers, women, men, boys and girls — because today it was their turn to be killed.',
-        'People stay in this hell and die because they cannot leave: somewhere they have no home, no work, not enough savings for unaffordable rent, no strength or health.'
+        'The fifth year of Russia’s full-scale aggression against Ukraine is ending.',
+        'For me, a resident of the east, this is life between two walls: shelters, shelling, fear for those you love more than yourself. People stay and die not only out of heroism — often because they have no housing, work, rent money, or strength to leave.',
+        'From a safe distance politics can look like a “game.” For millions of Ukrainians it became a matter of life and death. The external aggressor is the main culprit of this war. But the price was raised by internal irresponsibility of those who in 2019 received almost total power without proper oversight.',
+        'We paid too high a price for blind trust: the unpreparedness and tragedy of the South; millions of broken lives of refugees and displaced people; the gulf between those who hold the country and those who profit from disaster; a state duty replaced by a television picture.',
+        'For years we have been promised the war will end “in weeks” or “by year-end.” Empty deadlines exhaust more than hard news. There is no guaranteed date.',
+        'So the real question is how to live and act without illusions. Not wait for peace on a platter. Not let corrupt actors escape responsibility. Face the internal enemy — top corruption — not instead of the external one, but so the country can fight and recover.'
       ]
     },
     {
       id: 3,
       titleUk: 'Топ-корупція',
       titleEn: 'Top corruption',
-      bodyUk: ['Текст цього кроку з’явиться незабаром.'],
-      bodyEn: ['The text for this step will appear soon.']
+      bodyUk: [
+        'Перша реакція на масштаби скандалів під час війни — опустити руки: «Я маленька людина, добре, що осторонь».',
+        'Зупинись. Кому вигідна ця думка? Корупціонерам. Твоє «я не лізу» — не порятунок. Це їхній бронежилет.',
+        'У 2019-му мільйони українців віддали карт-бланш «новим обличчям». В умовах воєнного стану частина верхівки сприйняла відсутність електорального контролю як індульгенцію.',
+        'До чого це призвело: схеми навколо державних грошей і монополій, які розслідують незалежні органи; зловживання навіть там, де йдеться про забезпечення армії; кругова порука, ручні призначення, гальмування справ, втечі фігурантів; саботаж антикорупційних кроків, від яких залежить довіра партнерів і підтримка держави.',
+        'Але корупційна система не всесильна. Вона тримається лише на ілюзії безальтернативності, інформаційному шумі та нашій пасивності.',
+        'У країні вже є опір:',
+        'Незалежні журналісти-розслідувачі, які витягують на світло кожну вкрадену гривню — від закупівель Міноборони до схем в енергетиці й на фортифікаціях.',
+        'Незалежні антикорупційні органи (НАБУ, САП, ВАКС), які вибороло громадянське суспільство після Революції Гідності і врятувало своїм виходом на вулицю влітку 2025 року, коли влада спробувала обмежити їхню незалежність. Саме завдяки ним учорашні «недоторканні» отримують підозри і стають перед судом.',
+        'Громадські активісти, правозахисники, волонтери та свідомі військові, які не дають зам’яти жоден скандал і перетворюють суспільний запит на реальний інституційний тиск.',
+        'Топ-корупція боїться лише одного — світла і твоєї уваги. Коли мільйони людей перестають робити вигляд, що «нічого не бачать», і підтримують викривачів, підписують петиції, вимагають звітності від депутатів і місцевої влади — бронежилет безкарності тріскає.'
+      ],
+      bodyEn: [
+        'The first reaction to wartime scandals is to give up: “I am a small person; better stay aside.”',
+        'Stop. Who benefits from that thought? Corrupt actors. Your “I don’t get involved” is not safety. It is their body armor.',
+        'In 2019 millions of Ukrainians gave a blank check to “new faces.” Under martial law, part of the elite treated the absence of electoral control as an indulgence.',
+        'The result: schemes around public money and monopolies investigated by independent bodies; abuse even where army supply is concerned; mutual cover, hand-picked appointments, stalled cases, fleeing suspects; sabotage of anti-corruption steps on which partners’ trust and state support depend.',
+        'But the corruption system is not all-powerful. It holds only on the illusion of no alternative, information noise, and our passivity.',
+        'Resistance already exists:',
+        'Independent investigative journalists who bring every stolen hryvnia to light — from defense procurement to energy and fortification schemes.',
+        'Independent anti-corruption bodies (NABU, SAPO, HACC), won by civil society after the Revolution of Dignity and defended in the streets in summer 2025 when authorities tried to limit their independence. Thanks to them, yesterday’s “untouchables” face suspicion and court.',
+        'Activists, human-rights defenders, volunteers and conscious service members who refuse to let any scandal be buried and turn public demand into institutional pressure.',
+        'Top corruption fears only light and your attention. When millions stop pretending they “see nothing,” support whistleblowers, sign petitions, and demand accountability from MPs and local authorities — the armor of impunity cracks.'
+      ]
     },
     {
       id: 4,
       titleUk: 'Терапія',
       titleEn: 'Therapy',
-      bodyUk: ['Текст цього кроку з’явиться незабаром.'],
-      bodyEn: ['The text for this step will appear soon.']
+      bodyUk: [
+        'Цю частину ми допрацьовуємо окремо.',
+        'Тут буде особистий формат «гарячого стільця»: зустріч із власною аполітичністю, повернення довіри і вибір бути співвласницею країни, а не лише мешканкою.'
+      ],
+      bodyEn: [
+        'This part is being refined separately.',
+        'It will hold the personal “hot seat” format: facing one’s own apoliticalness, withdrawing blind trust, and choosing to be a co-owner of the country, not only a resident.'
+      ]
     },
     {
       id: 5,
       titleUk: 'Освічена демократія',
       titleEn: 'Educated democracy',
-      bodyUk: ['Текст цього кроку з’явиться незабаром.'],
-      bodyEn: ['The text for this step will appear soon.']
+      bodyUk: [
+        'Успішні демократії відрізняються не «кращими людьми при владі», а звичкою громадян контролювати владу.',
+        'Працюють різні моделі: відкритість документів і витрат; сильні місцеві бюджети і публічний аудит; незалежні розслідування і суди; цифрові закупівлі; освіта, яка з дитинства вчить: спільне майно — це наші гроші.',
+        'В Україні формально вже є важливі інструменти: Prozorro, декларації, петиції, незалежні антикорупційні органи. Проблема не в повній відсутності інструментів. Проблема в тому, що ми слабо тримаємо їх у руках — особливо коли воєнний стан стає зручним аргументом урізати підзвітність.',
+        'Перехід має три опори:',
+        '1. Повернення балансу влади — реальний поділ гілок, чесні конкурси на ключові посади, невідворотність покарання за топ-корупцію.',
+        '2. Контроль грошей ближче до громад — відкриті сесії, слухання, аудит відбудови, захист викривачів.',
+        '3. Освічена демократія з дитинства — не замість сильної української школи, а разом із нею: як влаштована держава, звідки гроші в бюджеті, як законно контролювати посадовця.',
+        'Краса демократії — не подарунок. Це щоденна звичка.',
+        'Що можна робити вже зараз: перевіряти факти і читати різні джерела; підтримувати незалежну журналістику та антикорупційні інституції; цікавитися місцевим бюджетом; говорити з дітьми про спільне майно і відповідальність; не віддавати голос «наосліп».',
+        'Саме ми — покоління, яке може закласти цей фундамент. Щоб подвиги захисників не були марними. І щоб нашим дітям не довелося знову платити за чужу безконтрольність війною.'
+      ],
+      bodyEn: [
+        'Successful democracies differ not by “better people in power,” but by citizens’ habit of controlling power.',
+        'Different models work: open documents and spending; strong local budgets and public audit; independent investigations and courts; digital procurement; education that teaches from childhood that common property is our money.',
+        'Ukraine already has important tools on paper: Prozorro, asset declarations, petitions, independent anti-corruption bodies. The problem is not total absence of tools. The problem is that we hold them weakly — especially when martial law becomes a convenient argument to cut accountability.',
+        'The transition rests on three pillars:',
+        '1. Restore the balance of power — real separation of branches, honest competitions for key posts, inevitable punishment for top corruption.',
+        '2. Bring money control closer to communities — open sessions, hearings, reconstruction audit, protection of whistleblowers.',
+        '3. Educated democracy from childhood — not instead of a strong Ukrainian school, but with it: how the state works, where budget money comes from, how to lawfully oversee any official.',
+        'The beauty of democracy is not a gift. It is a daily habit.',
+        'What you can do now: check facts and read varied sources; support independent journalism and anti-corruption institutions; follow the local budget; talk with children about common property and responsibility; never vote blindly again.',
+        'We are the generation that can lay this foundation — so defenders’ sacrifices are not in vain, and our children do not again pay for others’ lack of control with war.'
+      ]
     }
   ];
 
-  /** Combined final text (steps 1–2 full; 3–5 placeholders for now) */
   finalParagraphsUk: string[] = [
-    'Я довго жила з однією ясною думкою. Її сформулював британський соціолог Ентоні Гіденс:',
-    '«Соціологія — дисципліна з украй неоднозначною репутацією. Ті, хто її вивчає, скоріше помруть від нудьги, ніж покинуть геть усе і дертимуться на барикади.»',
-    'Для мене ця фраза стала не просто цитатою. Вона висловила те, до чого приходять багато хто з тих, хто серйозно вивчає суспільство.',
-    'Барикади не змінюють суті існування суспільства як організації: правлячі і підлеглі. Вони лише замінюють Акторів. У більшості випадків навіть не торкаються справжніх владних сімей і мереж, які залишаються в сутінках.',
-    'Ця думка захищала мене від наївного ентузіазму. Вона дозволяла дивитися на політичні цикли без ілюзій. Вона була чесною.',
-    'І саме тому вона стала основою моєї аполітичності. Я вважала: якщо глибинна гра майже не змінюється, то немає сенсу витрачати життя на чергову зміну декорацій. Краще розуміти, ніж бігти. Краще бачити механізм, ніж кричати на площі.',
-    'Ця позиція довго працювала. Вона давала внутрішню свободу і захист від розчарувань. Аж поки не стала смертельно небезпечною. Бо є моменти, коли навіть істинне розуміння структури перетворюється на виправдання мовчання. І мовчання в такі моменти має свою ціну. Дуже конкретну. Людське життя.',
-    'Добігає кінця п’ятий рік війни, 1752 доба широкомасштабної збройної агресії російської федерації проти України.',
-    'Для мене, жительки східної України, — це життя між двома стінками, у підвалах, в укриттях, під цілодобовими обстрілами.',
-    'Це життя у постійному страху своєї смерті, бо більше страху смерті тих, кого любиш більше за себе і життя яких цінуєш більше за своє.',
-    'Це життя із постійним болем від втрат пересічних цивільних громадян — бабусь, дідусів, жінок, чоловіків, хлопчиків та дівчаток, бо сьогодні настала їхня черга бути вбитими.',
-    'Люди залишаються у цьому пеклі і гинуть, бо не мають змоги виїхати: бо десь у них немає житла, немає роботи, немає достатньо заощаджень на захмарну оренду, немає сил та здоров’я.',
-    'Топ-корупція',
-    'Терапія',
-    'Освічена демократія'
+    'Маніфест: Війна як наслідок аполітичності',
+    'Присвячується тим, хто тримає небо і землю України на фронті, та цивільним, які щодня платять найвищу ціну в цій війні. Головне, щоб подвиги і самопожертва українців не були марними.',
+    'Я цивільна громадянка. Підтримую Сили оборони України і політику супротиву агресору в будь-яких його намаганнях знищувати українців і українську державу в її міжнародно визнаних кордонах. Критика внутрішньої безконтрольності для мене — не «гра проти країни», а захист її здатності вистояти.',
+    '1. Демократія проти аполітичності',
+    'Сьогодні майже не лишилося людей, які вірять, що чиновники про них піклуються. Але поруч із болем від корупції живе інша біда: багато хто досі не розуміє, що таке справжня демократія.',
+    'Демократія — це влада народу. Аполітичність — добровільна відмова народу від своєї влади.',
+    'Коли людина каже «я поза політикою», вона викидає ключ від власного дому. Бюджет не терпить порожнечі: щойно порядні люди відвертаються від контролю, до каси стають ті, у кого немає гальм. Так народжується безкарна топ-корупція. А слабка зсередини держава стає мішенню для зовнішнього агресора.',
+    'Еліти не дарують чесність добровільно. Їх змушують знизу — як у Південній Кореї, Польщі, Італії. Хотіти влади в демократії — не означає хотіти красти. Це означає контролювати тих, хто розпоряджається спільними грошима і спільною землею.',
+    '2. Війна: ціна безконтрольності',
+    'Добігає кінця п’ятий рік широкомасштабної агресії Росії проти України. Зовнішній агресор — головний винуватець війни. Але ціну підвищила також внутрішня безвідповідальність і відсутність громадянського контролю.',
+    'Ми заплатили за сліпу довіру надто дорого: непідготовленість і трагедія Півдня; мільйони біженців і переселенців; прірва між тими, хто тримає країну, і тими, хто наживається на біді.',
+    'Порожні обіцянки швидкого миру виснажують. Гарантованої дати кінця війни немає. Тому треба жити і діяти без ілюзій — і не дозволяти корупціонерам уникати відповідальності.',
+    '3. Топ-корупція: мовчання як бронежилет',
+    'Твоє «я не лізу» — не порятунок. Це бронежилет корупціонерів.',
+    'У 2019-му мільйони українців віддали карт-бланш «новим обличчям». В умовах воєнного стану частина верхівки сприйняла відсутність електорального контролю як індульгенцію: схеми навколо державних грошей, зловживання на забезпеченні армії, кругова порука, гальмування антикорупційних кроків.',
+    'Але корупційна система не всесильна. Вона тримається лише на ілюзії безальтернативності, інформаційному шумі та нашій пасивності.',
+    'У країні вже є опір: незалежні журналісти-розслідувачі; НАБУ, САП, ВАКС; активісти, волонтери, свідомі військові. Топ-корупція боїться світла і твоєї уваги. Коли люди підтримують викривачів і вимагають звітності — бронежилет безкарності тріскає.',
+    '4. Терапія',
+    'Цю частину буде доповнено окремо: особистий «гарячий стілець», повернення сліпої довіри і вибір бути співвласницею країни.',
+    '5. Освічена демократія',
+    'Успішні демократії тримаються не на «кращих людях при владі», а на звичці громадян контролювати владу.',
+    'В Україні вже є інструменти — Prozorro, декларації, петиції, незалежні органи. Треба тримати їх у руках.',
+    'Три опори: баланс влади; контроль грошей у громадах; освіта демократії з дитинства.',
+    'Що робити вже зараз: перевіряти факти; підтримувати незалежну журналістику та антикорупційні інституції; стежити за місцевим бюджетом; говорити з дітьми про спільне майно; не голосувати наосліп.',
+    'Щоб подвиги захисників не були марними. І щоб дітям не довелося знову платити за чужу безконтрольність війною.'
   ];
 
   finalParagraphsEn: string[] = [
-    'For a long time I lived with one clear idea. It was formulated by the British sociologist Anthony Giddens:',
-    '“Sociology is a discipline with an extremely ambiguous reputation. Those who study it are more likely to die of boredom than to abandon everything and rush to the barricades.”',
-    'For me this phrase was not just a quote. It expressed what many who seriously study society eventually arrive at.',
-    'Barricades do not change the essence of society as an organization: rulers and the ruled. They only replace the Actors. In most cases they do not even touch the real power families and networks that remain in the shadows.',
-    'This idea protected me from naïve enthusiasm. It let me watch political cycles without illusions. It was honest.',
-    'And that is why it became the foundation of my apolitical stance. I believed: if the deep game barely changes, there is no point spending a life on another change of scenery. Better to understand than to run. Better to see the mechanism than to shout in the square.',
-    'This position worked for a long time. It gave inner freedom and protection from disappointment — until it became lethally dangerous. There are moments when even a true understanding of structure turns into an excuse for silence. And silence in such moments has a price. A very concrete one. Human life.',
-    'The fifth year of the war is ending — day 1752 of russia’s full-scale armed aggression against Ukraine.',
-    'For me, a resident of eastern Ukraine, this is life between two walls, in basements, in shelters, under round-the-clock shelling.',
-    'It is life in constant fear of one’s own death — and even more fear for the death of those you love more than yourself and whose lives you value more than your own.',
-    'It is life with constant pain from the loss of ordinary civilians — grandmothers, grandfathers, women, men, boys and girls — because today it was their turn to be killed.',
-    'People stay in this hell and die because they cannot leave: somewhere they have no home, no work, not enough savings for unaffordable rent, no strength or health.',
-    'Top corruption',
-    'Therapy',
-    'Educated democracy'
+    'Manifesto: War as a Consequence of Apoliticalness',
+    'Dedicated to those who hold Ukraine’s sky and land at the front, and to civilians who pay the highest price every day. Above all, may Ukrainian sacrifice not be in vain.',
+    'I am a civilian citizen. I support the Armed Forces of Ukraine and resistance to the aggressor in any attempt to destroy Ukrainians and the Ukrainian state within its internationally recognized borders. Criticism of internal lack of control is not “acting against the country” — it is defense of the country’s ability to stand.',
+    '1. Democracy versus apoliticalness',
+    'Democracy is the power of the people. Apoliticalness is the people’s voluntary refusal of their power.',
+    'When decent people turn away from oversight, those without brakes take the public till. Top corruption grows. A state weakened from within becomes a target for external aggression.',
+    'Elites do not gift honesty. Citizens force it — as in South Korea, Poland, Italy. Wanting power in a democracy means overseeing those who manage shared money and shared land.',
+    '2. War: the price of no control',
+    'Russia is the main culprit of this war. Blind trust and missing civic control raised the price: the tragedy of the South; millions displaced; the gulf between those who hold the country and those who profit from disaster.',
+    'Empty promises of a quick end exhaust people. Live and act without illusions — and do not let corrupt actors escape responsibility.',
+    '3. Top corruption: silence as body armor',
+    '“I don’t get involved” is not safety. It is the corrupt actors’ armor.',
+    'The system is not all-powerful. It holds on noise, the illusion of no alternative, and passivity. Journalists, NABU, SAPO, HACC, activists and volunteers already resist. Attention cracks impunity.',
+    '4. Therapy',
+    'This part will be completed separately: the personal hot-seat work and the choice to be a co-owner of the country.',
+    '5. Educated democracy',
+    'Successful democracies rest on citizens’ habit of control. Ukraine already has tools — hold them. Three pillars: balance of power; community money control; democratic education from childhood.',
+    'Act now: check facts; support independent journalism and anti-corruption bodies; follow local budgets; teach children about shared property; never vote blindly.',
+    'So defenders’ sacrifices are not in vain — and children do not again pay for others’ lack of control with war.'
   ];
 
   switchLang(lang: 'uk' | 'en') {
@@ -149,8 +209,18 @@ export class ManifestComponent {
 
   get guidePhrase() {
     return this.currentLang === 'uk'
-      ? 'Разом, крок за кроком, збираймо фінальний текст маніфесту.'
-      : 'Together, step by step, let us assemble the final text of the manifesto.';
+      ? 'Фінальний текст Маніфесту — це узагальнення ключових ідей, розгорнутих у п’яти взаємопов’язаних частинах.'
+      : 'The final Manifesto text is a synthesis of key ideas developed across five interconnected parts.';
+  }
+
+  get stepsIntro() {
+    return this.currentLang === 'uk'
+      ? '5 кроків, які передували створенню Маніфесту:'
+      : '5 steps that preceded the Manifesto:';
+  }
+
+  get finalLinkLabel() {
+    return this.currentLang === 'uk' ? 'Фінальний текст Маніфесту' : 'Final Manifesto text';
   }
 
   get allStepsDone(): boolean {
@@ -192,7 +262,6 @@ export class ManifestComponent {
   }
 
   openFinal() {
-    if (!this.allStepsDone) return;
     this.finalOpen = true;
     this.openStep = null;
   }
@@ -201,7 +270,6 @@ export class ManifestComponent {
     this.finalOpen = false;
   }
 
-  /** Go to next step from inside a sheet, or close if last */
   goNextFromSheet() {
     if (this.openStep == null) return;
     const next = this.openStep + 1;
@@ -214,6 +282,5 @@ export class ManifestComponent {
 
   onListenClick(event: Event, stepId: number) {
     event.stopPropagation();
-    // Audio will be wired later
   }
 }
