@@ -56,7 +56,7 @@
         </header>
 
         <div class="sheet-body">
-          <h3 class="sheet-title">{{ manifestoTitle }}</h3>
+          <h3 class="sheet-title">{{ getStepFullTitle(step) }}</h3>
           <p class="sheet-step-label">
             {{ currentLang === 'uk' ? 'Крок' : 'Step' }} {{ roman(step.id) }}.
             <strong>{{ currentLang === 'uk' ? step.titleUk : step.titleEn }}</strong>
@@ -69,13 +69,14 @@
           <div class="sheet-nav">
             @if (step.id < 5) {
               <button type="button" class="go-btn" (click)="goNextFromSheet()">
-                {{ currentLang === 'uk' ? 'Далі' : 'Next' }}
+                {{ currentLang === 'uk' ? 'Наступний крок' : 'Next step' }}
                 <span class="go-arrow" aria-hidden="true">→</span>
               </button>
+            } @else {
+              <button type="button" class="final-link in-sheet" (click)="openFinal()">
+                {{ finalLinkLabel }}
+              </button>
             }
-            <button type="button" class="final-link in-sheet" (click)="openFinal()">
-              {{ finalLinkLabel }}
-            </button>
           </div>
         </div>
       </section>
